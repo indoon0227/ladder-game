@@ -2,35 +2,438 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>우당탕탕 동물 레이스 사다리 타기</title>
-    <meta name="description" content="최대 30인 동시 레이스! 몰아주기·랜덤뽑기·예능 장애물 사다리 게임">
-    <meta name="keywords" content="사다리타기, 랜덤뽑기, 몰아주기, 커피내기, 간식내기, 동물레이스, 사다리게임">
-    <meta name="theme-color" content="#4f46e5">
-
-    <!-- 카카오톡 / 모바일 메신저 공유용 Open Graph 메타 태그 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YM Ent. 동물레이스 사다리게임</title>
+    <meta name="description" content="YM Ent. 동물레이스 사다리게임 - 최대 30인 동시 레이스! 몰아주기·랜덤뽑기·순위역전 장애물 사다리 게임">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="ko_KR">
-    <meta property="og:title" content="우당탕탕 동물 레이스 사다리 타기">
-    <meta property="og:description" content="최대 30인 동시 레이스! 몰아주기·랜덤뽑기·예능 장애물 사다리 게임">
+    <meta property="og:site_name" content="YM Ent. 동물레이스 사다리게임">
+    <meta property="og:title" content="YM Ent. 동물레이스 사다리게임">
+    <meta property="og:description" content="최대 30인 동시 레이스! 포털·스왑·UFO 역전 장애물과 20종 동물 사다리 게임">
+    <meta property="og:image" content="logo.png">
+    <meta name="theme-color" content="#f59e0b">
 
-    <!-- Google AdSense 공식 스크립트 (게시자 ID 반영 완료) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7356718370255743" crossorigin="anonymous"></script>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Pretendard Font -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 100% Offline Self-Contained Modern CSS (Zero External CDN / Zero AdSense) -->
     <style>
-        body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
             background-color: #f1f5f9;
             color: #1e293b;
             overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
+        input, textarea {
+            font-family: inherit;
+            user-select: text;
+            -webkit-user-select: text;
+            -webkit-touch-callout: default;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Layout Utilities */
+        .min-h-screen { min-height: 100vh; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .block { display: block; }
+        .hidden { display: none !important; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .min-w-0 { min-width: 0; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .max-w-full { max-width: 100%; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-7xl { max-width: 80rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .z-10 { z-index: 10; }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .overflow-x-auto { overflow-x: auto; }
+        .overflow-y-auto { overflow-y: auto; }
+        .select-none { user-select: none; -webkit-user-select: none; }
+        .cursor-pointer { cursor: pointer; }
+        .whitespace-nowrap { white-space: nowrap; }
+
+        /* Gaps & Spacing */
+        .gap-0\.5 { gap: 0.125rem; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-3\.5 { gap: 0.875rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-1\.5 { padding-top: 0.375rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pr-1 { padding-right: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+        .mr-0\.5 { margin-right: 0.125rem; }
+        .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+
+        /* Sizing */
+        .w-3 { width: 0.75rem; }
+        .h-3 { height: 0.75rem; }
+        .w-8 { width: 2rem; }
+        .h-8 { height: 2rem; }
+        .w-9 { width: 2.25rem; }
+        .h-9 { height: 2.25rem; }
+        .w-10 { width: 2.5rem; }
+        .h-10 { height: 2.5rem; }
+        .w-11 { width: 2.75rem; }
+        .h-11 { height: 2.75rem; }
+        .w-14 { width: 3.5rem; }
+        .h-14 { height: 3.5rem; }
+        .h-6 { height: 1.5rem; }
+        .h-4 { height: 1rem; }
+        .w-px { width: 1px; }
+
+        /* Typography */
+        .text-center { text-align: center; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.45rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.6rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .leading-none { line-height: 1; }
+        .leading-tight { line-height: 1.2; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.6; }
+
+        /* Borders & Radius */
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border: 1px solid #e2e8f0; }
+        .border-2 { border: 2px solid #e2e8f0; }
+        .border-b { border-bottom: 1px solid #e2e8f0; }
+        .border-t { border-top: 1px solid #e2e8f0; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-indigo-100 { border-color: #e0e7ff; }
+        .border-indigo-200 { border-color: #c7d2fe; }
+        .border-indigo-600 { border-color: #4f46e5; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-600 { border-color: #e11d48; }
+        .border-amber-300 { border-color: #fcd34d; }
+
+        /* Colors & Backgrounds */
+        .bg-transparent { background-color: transparent; }
+        .bg-white { background-color: #ffffff; }
+        .bg-white\/85 { background-color: rgba(255, 255, 255, 0.85); }
+        .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+        .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-slate-300 { background-color: #cbd5e1; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-400 { background-color: #fbbf24; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-rose-500 { background-color: #f43f5e; }
+        .bg-emerald-600 { background-color: #059669; }
+
+        .text-white { color: #ffffff; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-indigo-200 { color: #c7d2fe; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-indigo-700 { color: #4338ca; }
+        .text-indigo-950 { color: #1e1b4b; }
+        .text-rose-600 { color: #e11d48; }
+        .text-amber-200 { color: #fde68a; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-900 { color: #78350f; }
+        .text-emerald-400 { color: #34d399; }
+        .text-emerald-600 { color: #059669; }
+
+        /* Gradients & Shadows */
+        .grad-brand {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c026d3 100%);
+        }
+        .grad-workshop {
+            background: linear-gradient(90deg, rgba(238,242,255,0.85) 0%, rgba(245,243,255,0.8) 50%, rgba(255,251,235,0.8) 100%);
+        }
+        .grad-spotlight {
+            background: linear-gradient(90deg, #f43f5e 0%, #ec4899 50%, #f59e0b 100%);
+        }
+        /* YM Ent. Brand Logo Frame & Badge */
+        .ym-logo-frame {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            padding: 2.5px;
+            background: linear-gradient(135deg, #fbbf24 0%, #ea580c 55%, #4f46e5 100%);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .ym-logo-frame:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.34);
+        }
+        .ym-logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            overflow: hidden;
+            background-color: #d97706;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ym-logo-inner img,
+        .ym-logo-inner svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .ym-corner-pill {
+            position: absolute;
+            right: -3px;
+            bottom: -2px;
+            padding: 1.5px 5.5px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            border: 1.8px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+            line-height: 1.15;
+            pointer-events: none;
+        }
+        .ym-official-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 1.5px 7px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fcd34d;
+            color: #b45309;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+        @media (min-width: 640px) {
+            .ym-logo-frame {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        .shadow-2xs { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+        .shadow-xs { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+        .shadow-sm { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); }
+        .shadow-md { box-shadow: 0 4px 12px rgba(79, 70, 229, 0.16); }
+        .shadow-xl { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22); }
+        .shadow-2xl { box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28); }
+
+        /* Interactive Button Feedback */
+        .btn-press {
+            transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+        .hover-bg-slate-200:hover { background-color: #e2e8f0; }
+        .hover-bg-indigo-100:hover { background-color: #e0e7ff; }
+        .hover-border-indigo:hover { border-color: #818cf8; }
+
+        /* Custom Toggle Switch */
+        .switch-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .switch-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-track {
+            width: 2.5rem;
+            height: 1.5rem;
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+            position: relative;
+            transition: background-color 0.2s ease;
+        }
+        .switch-track::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: #ffffff;
+            border-radius: 9999px;
+            transition: transform 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+        }
+        .switch-input:checked + .switch-track {
+            background-color: #4f46e5;
+        }
+        .switch-input:checked + .switch-track::after {
+            transform: translateX(1rem);
+        }
+
+        /* Range Slider */
+        input[type=range] {
+            accent-color: #4f46e5;
+            height: 8px;
+            border-radius: 9999px;
+            background: #cbd5e1;
+            cursor: pointer;
+        }
+
+        /* Form Focus */
+        input:focus, textarea:focus {
+            outline: 2px solid #6366f1;
+            outline-offset: 0px;
+        }
+
+        /* Grid Helpers */
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .result-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .control-split-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        /* Canvas & Scrollbar */
+        .canvas-stage {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            margin: 0.25rem 0;
+            touch-action: pan-y;
+        }
+        #ladderCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 1rem;
+            touch-action: manipulation;
+        }
+        .ladder-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
         .ladder-scroll::-webkit-scrollbar {
-            height: 10px;
+            height: 9px;
         }
         .ladder-scroll::-webkit-scrollbar-track {
             background: #e2e8f0;
@@ -40,11 +443,14 @@
             background: #94a3b8;
             border-radius: 9999px;
         }
-        .ladder-scroll::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
-        }
 
+        /* Blind Overlay Curtain */
         .blind-overlay {
+            position: absolute;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            left: 0.25rem;
+            right: 0.25rem;
             background: repeating-linear-gradient(
                 -45deg,
                 #1e1b4b,
@@ -52,7 +458,7 @@
                 #312e81 18px,
                 #312e81 36px
             );
-            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .blind-hidden {
             opacity: 0;
@@ -60,23 +466,33 @@
             transform: scale(0.98);
         }
 
-        @keyframes popIn {
-            0% { transform: scale(0.86); opacity: 0; }
-            70% { transform: scale(1.05); }
-            100% { transform: scale(1); opacity: 1; }
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
         }
-        .animate-pop {
-            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        .max-h-90vh { max-height: 88vh; }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            top: 1.1rem;
+            left: 50%;
+            transform: translate(-50%, -14px);
+            z-index: 70;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 92vw;
+            background-color: rgba(15, 23, 42, 0.95);
+        }
+        #toast.toast-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
-        }
-        .edit-active-ring {
-            animation: pulseGlow 1.6s infinite;
-        }
-
+        /* Confetti Overlay */
         #confettiCanvas {
             position: fixed;
             top: 0;
@@ -87,20 +503,52 @@
             z-index: 60;
         }
 
-        input[type=range] {
-            accent-color: #4f46e5;
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.88); opacity: 0; }
+            70% { transform: scale(1.04); }
+            100% { transform: scale(1); opacity: 1; }
         }
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button {
-            opacity: 1;
+        .animate-pop {
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* 애드센스 광고 미송출(unfilled) 또는 로컬 실행 시 빈 박스 깔끔하게 숨김 처리 */
-        ins.adsbygoogle[data-ad-status="unfilled"] {
-            display: none !important;
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0); }
         }
-        ins.adsbygoogle:empty {
-            min-height: 0;
+        .edit-active-ring {
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        @keyframes liveBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .animate-pulse {
+            animation: liveBlink 1.4s infinite;
+        }
+
+        /* Responsive Media Breakpoints */
+        .sm-inline { display: none; }
+        .md-inline { display: none; }
+
+        @media (min-width: 640px) {
+            .sm-inline { display: inline; }
+            .canvas-stage { height: 530px; }
+            .result-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm-grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .sm-row { flex-direction: row; }
+            .sm-w-auto { width: auto; }
+            .sm-text-xl { font-size: 1.25rem; }
+            .sm-text-sm { font-size: 0.875rem; }
+            .sm-px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        }
+
+        @media (min-width: 960px) {
+            .md-inline { display: inline-flex; }
+            .control-split-grid { grid-template-columns: 1fr 1fr; }
+            .result-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
     </style>
 </head>
@@ -109,40 +557,121 @@
     <!-- Confetti Celebration Canvas -->
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 text-white text-sm font-medium shadow-xl transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none flex items-center gap-2 max-w-[92vw]">
+    <!-- In-App Toast Notification (No blocking alert()) -->
+    <div id="toast" class="px-4 py-2.5 rounded-2xl text-white text-xs sm-text-sm font-bold shadow-xl flex items-center gap-2">
         <span id="toastIcon">✨</span>
         <span id="toastMsg" class="truncate">알림 메시지</span>
     </div>
 
     <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-indigo-200 text-xl shrink-0">
-                    🐾
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 truncate">우당탕탕 동물 레이스 사다리 타기</h1>
-                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700">MAX 30인 대난투</span>
+    <header class="bg-white border-b sticky top-0 z-30 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-3 sm-px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- YM Ent. Circular Avatar Logo (Loads logo.png or local selection, falls back to matching anime boy SVG) -->
+                <div class="ym-logo-frame" onclick="triggerLogoUpload()" title="로고 이미지 변경 (같은 폴더의 logo.png 자동 인식 / 클릭하여 직접 선택)">
+                    <div class="ym-logo-inner">
+                        <img id="brandLogoImg" src="logo.png" alt="YM Ent. 로고" onerror="showFallbackBrandSvg(this)">
+                        <!-- Seamless Inline SVG Fallback closely matching the uploaded boy character -->
+                        <svg id="brandLogoFallbackSvg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-label="YM Ent. 캐릭터 로고">
+                            <defs>
+                                <linearGradient id="roomBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#c2782b"/>
+                                    <stop offset="100%" stop-color="#854d1e"/>
+                                </linearGradient>
+                                <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#eab075"/>
+                                    <stop offset="100%" stop-color="#d9985b"/>
+                                </linearGradient>
+                                <linearGradient id="shirtTone" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#76a897"/>
+                                    <stop offset="100%" stop-color="#5a8c7b"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Warm Wooden Room & Bookshelf Background -->
+                            <rect width="120" height="120" fill="url(#roomBg)"/>
+                            <rect x="10" y="8" width="44" height="36" rx="2" fill="#6b3c15" stroke="#4a280c" stroke-width="2"/>
+                            <!-- Books on shelf -->
+                            <rect x="14" y="13" width="6" height="27" fill="#d97706"/>
+                            <rect x="21" y="15" width="5" height="25" fill="#dc2626"/>
+                            <rect x="27" y="12" width="6" height="28" fill="#cbd5e1"/>
+                            <rect x="34" y="14" width="6" height="26" fill="#2563eb"/>
+                            <rect x="41" y="16" width="7" height="24" fill="#f59e0b"/>
+                            <!-- Right shelf books stack -->
+                            <rect x="86" y="28" width="28" height="7" rx="1.5" fill="#b45309" stroke="#5c2d0c" stroke-width="1.2"/>
+                            <rect x="88" y="35" width="26" height="7" rx="1.5" fill="#dc2626" stroke="#5c2d0c" stroke-width="1.2"/>
+                            <rect x="85" y="42" width="29" height="8" rx="1.5" fill="#d97706" stroke="#5c2d0c" stroke-width="1.2"/>
+                            <!-- Sage / Mint Crew-Neck T-Shirt -->
+                            <path d="M22 120 C23 93, 39 84, 60 84 C81 84, 97 93, 98 120 Z" fill="url(#shirtTone)" stroke="#365349" stroke-width="1.8"/>
+                            <!-- Crew-neck collar -->
+                            <path d="M45 85 Q60 96 75 85" fill="none" stroke="#476e61" stroke-width="3.2"/>
+                            <!-- Neck -->
+                            <path d="M51 74 L51 87 Q60 91 69 87 L69 74 Z" fill="#c9884d"/>
+                            <!-- Cute Square Chest Patch -->
+                            <rect x="73" y="96" width="10" height="10" rx="1.8" fill="#fef3c7" stroke="#475569" stroke-width="1.2"/>
+                            <circle cx="78" cy="101" r="2.5" fill="#334155"/>
+                            <!-- Ears -->
+                            <ellipse cx="35" cy="56" rx="5.2" ry="7.5" fill="url(#skinTone)" stroke="#7c471e" stroke-width="1.5"/>
+                            <ellipse cx="85" cy="56" rx="5.2" ry="7.5" fill="url(#skinTone)" stroke="#7c471e" stroke-width="1.5"/>
+                            <!-- Head / Face -->
+                            <path d="M36 43 C36 27, 84 27, 84 43 L83 60 C83 74, 71 82, 60 82 C49 82, 37 74, 37 60 Z" fill="url(#skinTone)" stroke="#7c471e" stroke-width="1.6"/>
+                            <!-- Furrowed Serious Eyebrows -->
+                            <path d="M42 47 L55 50.5" stroke="#3b2110" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M78 47 L65 50.5" stroke="#3b2110" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Half-Lidded Unimpressed Chill Eyes -->
+                            <g>
+                                <ellipse cx="49" cy="55.5" rx="5.5" ry="3.4" fill="#f8fafc" stroke="#3b2110" stroke-width="1.3"/>
+                                <circle cx="49.5" cy="55.5" r="2.4" fill="#29170b"/>
+                                <path d="M43 53.5 L55 54.5 L55 52 L43 52 Z" fill="#d9985b"/>
+                                <path d="M43 54.2 L55 55" stroke="#3b2110" stroke-width="1.7" stroke-linecap="round"/>
+                            </g>
+                            <g>
+                                <ellipse cx="71" cy="55.5" rx="5.5" ry="3.4" fill="#f8fafc" stroke="#3b2110" stroke-width="1.3"/>
+                                <circle cx="70.5" cy="55.5" r="2.4" fill="#29170b"/>
+                                <path d="M65 54.5 L77 53.5 L77 52 L65 52 Z" fill="#d9985b"/>
+                                <path d="M65 55 L77 54.2" stroke="#3b2110" stroke-width="1.7" stroke-linecap="round"/>
+                            </g>
+                            <!-- Subtle under-eye line & small nose -->
+                            <path d="M45 60.2 Q49 61.5 53 60.2" fill="none" stroke="#b8763d" stroke-width="1"/>
+                            <path d="M67 60.2 Q71 61.5 75 60.2" fill="none" stroke="#b8763d" stroke-width="1"/>
+                            <path d="M58.5 63.5 Q60 65 61.5 63.5" fill="none" stroke="#8c5020" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Cute Serious Pout Mouth -->
+                            <path d="M53.5 72 Q60 69.2 66.5 72" fill="none" stroke="#6e3b16" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Short Curly Dark-Brown Hair -->
+                            <path d="M34 49 C30 41, 31 28, 38 22 C43 16, 52 13, 60 13 C69 13, 78 16, 83 22 C89 28, 90 40, 86 49 C85 42, 82 37, 78 39 C75 35, 71 35, 68 39 C64 34, 59 35, 56 39 C52 35, 47 35, 44 39 C40 36, 36 41, 34 49 Z" fill="#4e2e18" stroke="#2d190b" stroke-width="1.6" stroke-linejoin="round"/>
+                            <!-- Fluffy crown curls -->
+                            <circle cx="47" cy="21" r="6" fill="#5c371d"/>
+                            <circle cx="60" cy="19" r="7" fill="#5c371d"/>
+                            <circle cx="73" cy="22" r="6" fill="#5c371d"/>
+                        </svg>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block truncate">🌀워프 포털 · 🔄실시간 자리 스왑 · 🛸UFO 강제 이주 · 🌪️회오리 역전 · 1:1 공정 매핑</p>
+                    <span class="ym-corner-pill">YM</span>
+                </div>
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFileSelect(event)">
+
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                        <span class="ym-official-tag">✨ YM Ent. OFFICIAL</span>
+                        <span class="md-inline items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700">MAX 30인</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm-text-xl font-extrabold tracking-tight text-slate-900 truncate" style="margin:0;">YM Ent. 동물레이스 사다리게임</h1>
+                    </div>
+                    <p class="text-[11px] text-slate-500 sm-inline truncate" style="margin:0;">🌀워프 포털 · 🔄실시간 자리 스왑 · 🛸UFO 강제 이주 · 🌪️회오리 역전 · 1:1 공정 매핑</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- View Fit Toggle -->
-                <button id="viewModeBtn" onclick="toggleViewMode()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold transition flex items-center gap-1 border border-indigo-200/70" title="화면 맞춤 / 넓게 보기 전환">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- View Mode Toggle -->
+                <button id="viewModeBtn" onclick="toggleViewMode()" class="btn-press px-2.5 py-2 rounded-xl bg-indigo-50 hover-bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1 border border-indigo-200" title="화면 맞춤 / 넓게 보기 전환">
                     <span id="viewModeIcon">🔍</span>
-                    <span id="viewModeLabel" class="hidden sm:inline">화면 맞춤 보기</span>
+                    <span id="viewModeLabel" class="sm-inline">한 화면 맞춤</span>
                 </button>
                 <!-- Sound Toggle -->
-                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="효과음 켜기/끄기">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="btn-press p-2.5 rounded-xl bg-slate-100 hover-bg-slate-200 text-slate-700" title="효과음 켜기/끄기">
                     <span id="soundIcon" class="text-base">🔊</span>
                 </button>
-                <!-- Bulk Input Modal Trigger -->
-                <button onclick="openBulkModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <!-- Bulk Name Modal Trigger -->
+                <button onclick="openBulkModal()" class="btn-press px-2.5 py-2 rounded-xl bg-slate-100 hover-bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
                     <span>📝</span>
                     <span>이름 일괄입력</span>
                 </button>
@@ -151,188 +680,185 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 py-4 space-y-4">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm-px-6 py-3 space-y-4">
 
         <!-- 1. Control & Mode Panel -->
-        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <section class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200 space-y-4">
 
             <!-- Mode Tabs -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">1. 당첨 모드 & 참가 인원 (최대 30명)</label>
-                <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-2xl sm:w-[450px]">
-                    <button id="tab-allinone" onclick="setMode('allinone')" class="mode-tab py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm">
-                        🔥 몰아주기 (1명)
+            <div class="flex flex-col sm-row items-stretch justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center">1. 게임 모드 & 참가 인원 (2~30명)</span>
+                <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-2xl" style="min-width: 280px;">
+                    <button id="tab-allinone" onclick="setMode('allinone')" class="btn-press py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-2xs">
+                        🔥 몰아주기
                     </button>
-                    <button id="tab-random" onclick="setMode('random')" class="mode-tab py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-                        🎉 랜덤 뽑기 (N명)
+                    <button id="tab-random" onclick="setMode('random')" class="btn-press py-2 px-2 rounded-xl text-xs font-bold text-slate-600">
+                        🎉 랜덤 뽑기
                     </button>
-                    <button id="tab-custom" onclick="setMode('custom')" class="mode-tab py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+                    <button id="tab-custom" onclick="setMode('custom')" class="btn-press py-2 px-2 rounded-xl text-xs font-bold text-slate-600">
                         ✍️ 자유 입력
                     </button>
                 </div>
             </div>
 
             <!-- Player Count (2~30) & Mode Options -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <div class="control-split-grid">
 
-                <!-- Player Count Adjuster (Up to 30) -->
-                <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70 flex flex-col justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
+                <!-- Player Count Adjuster -->
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-1.5">
                             <span class="text-xs font-extrabold text-slate-700">참가 인원</span>
-                            <div class="flex items-center bg-white border border-indigo-200 rounded-xl px-2 py-0.5 shadow-2xs">
-                                <input id="playerNumberInput" type="number" min="2" max="30" value="6" onchange="onDirectNumberInput(this.value)" class="w-11 text-center text-sm font-extrabold text-indigo-600 focus:outline-none bg-transparent">
+                            <div class="flex items-center bg-white border border-indigo-200 rounded-xl px-2 py-0.5">
+                                <input id="playerNumberInput" type="number" min="2" max="30" value="6" onchange="onDirectNumberInput(this.value)" class="w-10 text-center text-sm font-extrabold text-indigo-600 bg-transparent" style="border:none;">
                                 <span class="text-xs font-bold text-slate-500">명</span>
                             </div>
                         </div>
-                        <!-- Quick Player Count Presets -->
-                        <div class="flex items-center gap-1">
-                            <span class="text-[11px] text-slate-400 font-semibold mr-0.5 hidden sm:inline">빠른 선택:</span>
-                            <button onclick="setPlayerCountExact(4)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition">4명</button>
-                            <button onclick="setPlayerCountExact(8)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition">8명</button>
-                            <button onclick="setPlayerCountExact(12)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition">12명</button>
-                            <button onclick="setPlayerCountExact(20)" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition">20명</button>
-                            <button onclick="setPlayerCountExact(30)" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition">30명🔥</button>
+                        <div class="flex items-center gap-1 flex-wrap">
+                            <button onclick="setPlayerCountExact(4)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 hover-border-indigo">4명</button>
+                            <button onclick="setPlayerCountExact(8)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 hover-border-indigo">8명</button>
+                            <button onclick="setPlayerCountExact(12)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 hover-border-indigo">12명</button>
+                            <button onclick="setPlayerCountExact(20)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-200 hover-border-indigo">20명</button>
+                            <button onclick="setPlayerCountExact(30)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-50 border border-indigo-200 text-indigo-700">30명🔥</button>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2.5">
-                        <button onclick="changePlayerCount(-1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 font-bold text-slate-700 shadow-2xs flex items-center justify-center transition">−</button>
-                        <input id="playerSlider" type="range" min="2" max="30" value="6" oninput="onSliderChange(this.value)" class="flex-1 h-2 bg-slate-200 rounded-lg cursor-pointer">
-                        <button onclick="changePlayerCount(1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 active:scale-95 font-bold text-slate-700 shadow-2xs flex items-center justify-center transition">+</button>
+                        <button onclick="changePlayerCount(-1)" class="btn-press w-9 h-9 rounded-xl bg-white border border-slate-200 font-extrabold text-base text-slate-700 flex items-center justify-center shadow-2xs">−</button>
+                        <input id="playerSlider" type="range" min="2" max="30" value="6" oninput="onSliderChange(this.value)" class="flex-1">
+                        <button onclick="changePlayerCount(1)" class="btn-press w-9 h-9 rounded-xl bg-white border border-slate-200 font-extrabold text-base text-slate-700 flex items-center justify-center shadow-2xs">+</button>
                     </div>
                 </div>
 
                 <!-- Dynamic Mode Specific Options -->
-                <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70 min-h-[88px] flex flex-col justify-center">
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col justify-center">
                     <!-- Option A: 몰아주기 -->
                     <div id="opt-allinone" class="space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-1">
-                            <span class="text-xs font-bold text-slate-600">독박/몰아주기 항목</span>
+                            <span class="text-xs font-bold text-slate-600">몰아주기 당첨 항목</span>
                             <div class="flex flex-wrap gap-1">
-                                <button onclick="setPenaltyPreset('커피 쏘기 ☕')" class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition font-medium">커피 쏘기 ☕</button>
-                                <button onclick="setPenaltyPreset('점심 쏘기 🍔')" class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition font-medium">점심 쏘기 🍔</button>
-                                <button onclick="setPenaltyPreset('간식 쏘기 🍩')" class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition font-medium">간식 쏘기 🍩</button>
-                                <button onclick="setPenaltyPreset('벌칙 당첨 💥')" class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition font-medium">벌칙 당첨 💥</button>
+                                <button onclick="setPenaltyPreset('커피 쏘기 ☕')" class="btn-press text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 font-semibold">커피 쏘기 ☕</button>
+                                <button onclick="setPenaltyPreset('점심 쏘기 🍔')" class="btn-press text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 font-semibold">점심 쏘기 🍔</button>
+                                <button onclick="setPenaltyPreset('간식 쏘기 🍩')" class="btn-press text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 font-semibold">간식 쏘기 🍩</button>
+                                <button onclick="setPenaltyPreset('벌칙 당첨 💥')" class="btn-press text-[11px] px-2 py-0.5 rounded-lg bg-white border border-slate-200 font-semibold">벌칙 당첨 💥</button>
                             </div>
                         </div>
                         <div class="flex gap-2">
-                            <input id="penaltyInput" type="text" value="커피 쏘기 ☕" oninput="applyModeItems(true)" placeholder="당첨 항목 입력" class="flex-1 px-3 py-1.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-semibold text-rose-600">
-                            <button onclick="shuffleBottomItems()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition whitespace-nowrap">위치 섞기 🎲</button>
+                            <input id="penaltyInput" type="text" value="커피 쏘기 ☕" oninput="applyModeItems(true)" placeholder="당첨 항목 입력" class="flex-1 px-3 py-1.5 text-sm rounded-xl border border-slate-200 bg-white font-bold text-rose-600 min-w-0">
+                            <button onclick="shuffleBottomItems()" class="btn-press px-3 py-1.5 rounded-xl bg-indigo-50 hover-bg-indigo-100 text-indigo-700 text-xs font-extrabold whitespace-nowrap">위치 섞기 🎲</button>
                         </div>
                     </div>
 
                     <!-- Option B: 랜덤 뽑기 -->
                     <div id="opt-random" class="hidden space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-slate-600">당첨자 수 지정</span>
-                            <span class="text-xs text-slate-500">전체 <b id="randomTotalSpan">6</b>명 중 당첨 인원 선택</span>
+                            <span class="text-xs font-bold text-slate-600">당첨 인원 설정</span>
+                            <span class="text-xs text-slate-500">전체 <b id="randomTotalSpan">6</b>명 중 선택</span>
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <button onclick="changeWinnerCount(-1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700">−</button>
+                                <button onclick="changeWinnerCount(-1)" class="btn-press w-8 h-8 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">−</button>
                                 <span class="px-3.5 py-1 rounded-xl bg-white border border-slate-200 font-extrabold text-sm text-emerald-600"><span id="winnerCountLabel">2</span>명 당첨 🎉</span>
-                                <button onclick="changeWinnerCount(1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700">+</button>
+                                <button onclick="changeWinnerCount(1)" class="btn-press w-8 h-8 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">+</button>
                             </div>
-                            <button onclick="shuffleBottomItems()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">위치 섞기 🎲</button>
+                            <button onclick="shuffleBottomItems()" class="btn-press px-3 py-1.5 rounded-xl bg-indigo-50 hover-bg-indigo-100 text-indigo-700 text-xs font-extrabold">위치 섞기 🎲</button>
                         </div>
                     </div>
 
                     <!-- Option C: 자유 입력 -->
-                    <div id="opt-custom" class="hidden flex items-center justify-between gap-3">
+                    <div id="opt-custom" class="hidden flex items-center justify-between gap-2 flex-wrap">
                         <div>
-                            <p class="text-xs font-bold text-slate-700">하단 결과 칸을 직접 클릭하여 수정하세요!</p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">발표 순서, 경품 추첨, 당번 정하기에 활용해보세요.</p>
+                            <p class="text-xs font-extrabold text-slate-700" style="margin:0;">하단 결과 칸을 직접 터치해 수정하세요!</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5" style="margin-bottom:0;">순번 뽑기, 경품 추첨, 역할 분담에 활용하세요.</p>
                         </div>
                         <div class="flex gap-1.5 shrink-0">
-                            <button onclick="fillRankPreset()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">1~N등 채우기</button>
-                            <button onclick="shuffleBottomItems()" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">결과 섞기 🎲</button>
+                            <button onclick="fillRankPreset()" class="btn-press px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold">1~N등 채우기</button>
+                            <button onclick="shuffleBottomItems()" class="btn-press px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-extrabold">결과 섞기 🎲</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. Ladder Edit & Position-Shifting Obstacle Workshop -->
-            <div class="bg-gradient-to-r from-indigo-50/80 via-violet-50/70 to-amber-50/70 rounded-2xl p-3 sm:p-3.5 border border-indigo-100 space-y-2.5">
+            <!-- 2. Ladder Rung & Obstacle Workshop -->
+            <div class="grad-workshop rounded-2xl p-3 border border-indigo-100 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-extrabold text-indigo-950">🛠️ 위치이동 & 순위역전 장애물 공작소</span>
-                        <span class="text-[11px] text-slate-500 hidden xl:inline">포털·자리바꾸기·UFO 이주 장애물을 거치면 줄과 순위가 뒤바뀝니다! (1:1 매핑 완벽 보존)</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-extrabold text-indigo-950">🛠️ 길 추가 & 순위역전 장애물 공작소</span>
                     </div>
 
-                    <!-- Obstacle Density Quick Buttons -->
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <!-- Obstacle Density Quick Selector -->
+                    <div class="flex flex-wrap items-center gap-1">
                         <span class="text-[11px] font-bold text-slate-500 mr-0.5">장애물 밀도:</span>
-                        <button onclick="setObstacleDensity('none')" id="obs-den-none" class="obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">없음</button>
-                        <button onclick="setObstacleDensity('low')" id="obs-den-low" class="obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">적음</button>
-                        <button onclick="setObstacleDensity('normal')" id="obs-den-normal" class="obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition">보통</button>
-                        <button onclick="setObstacleDensity('chaos')" id="obs-den-chaos" class="obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition">대혼돈🔥</button>
-                        <button onclick="randomizeObstacles()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition">장애물 재배치 🎲</button>
+                        <button onclick="setObstacleDensity('none')" id="obs-den-none" class="btn-press px-2 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200">없음</button>
+                        <button onclick="setObstacleDensity('low')" id="obs-den-low" class="btn-press px-2 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200">적음</button>
+                        <button onclick="setObstacleDensity('normal')" id="obs-den-normal" class="btn-press px-2 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs">보통</button>
+                        <button onclick="setObstacleDensity('chaos')" id="obs-den-chaos" class="btn-press px-2 py-1 rounded-lg text-xs font-extrabold bg-white text-rose-600 border border-rose-200">많음(대난투🔥)</button>
+                        <button onclick="regenerateLadder()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-900">🎲 사다리+장애물 새로고침</button>
                     </div>
                 </div>
 
                 <!-- Interactive Edit Mode Selector -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-100/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-100">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button id="editBtn-rung" onclick="toggleEditTool('rung')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5 shadow-2xs">
+                        <button id="editBtn-rung" onclick="toggleEditTool('rung')" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 flex items-center gap-1 shadow-2xs">
                             <span>🪜</span>
                             <span>가로줄 추가/삭제</span>
                         </button>
-                        <button id="editBtn-obstacle" onclick="toggleEditTool('obstacle')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 hover:border-amber-400 transition flex items-center gap-1.5 shadow-2xs">
+                        <button id="editBtn-obstacle" onclick="toggleEditTool('obstacle')" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 flex items-center gap-1 shadow-2xs">
                             <span>🛠️</span>
                             <span>장애물 직접 찍기/삭제</span>
                         </button>
-                        <button onclick="randomizeAllAnimals()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition flex items-center gap-1">
+                        <button onclick="randomizeAllAnimals()" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 flex items-center gap-1">
                             <span>🐾</span>
                             <span>동물 랜덤배정</span>
                         </button>
 
                         <!-- Sub-palette when obstacle placement mode is active -->
-                        <div id="obstaclePalette" class="hidden flex-wrap items-center gap-1 bg-white px-2 py-1 rounded-xl border border-amber-300 shadow-xs">
-                            <button onclick="selectBrushObstacle('portal')" id="brush-portal" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs">🌀 워프포털(2곳 연결)</button>
-                            <button onclick="selectBrushObstacle('swap')" id="brush-swap" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🔄 자리바꾸기(실시간스왑)</button>
-                            <button onclick="selectBrushObstacle('ufo')" id="brush-ufo" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🛸 UFO이주(2곳 연결)</button>
-                            <button onclick="selectBrushObstacle('tornado')" id="brush-tornado" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🌪️ 회오리(역주행)</button>
-                            <button onclick="selectBrushObstacle('banana')" id="brush-banana" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🍌 바나나(기절)</button>
-                            <button onclick="selectBrushObstacle('honey')" id="brush-honey" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🍯 꿀단지(감속)</button>
-                            <button onclick="selectBrushObstacle('pepper')" id="brush-pepper" class="obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">🌶️ 고추(부스터)</button>
+                        <div id="obstaclePalette" class="hidden flex-wrap items-center gap-1 bg-white px-2 py-1 rounded-xl border border-amber-300 shadow-2xs">
+                            <button onclick="selectBrushObstacle('portal')" id="brush-portal" class="btn-press px-2 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">🌀 포털(2줄연결)</button>
+                            <button onclick="selectBrushObstacle('swap')" id="brush-swap" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🔄 자리바꾸기</button>
+                            <button onclick="selectBrushObstacle('ufo')" id="brush-ufo" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🛸 UFO이주(2줄연결)</button>
+                            <button onclick="selectBrushObstacle('tornado')" id="brush-tornado" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🌪️ 회오리</button>
+                            <button onclick="selectBrushObstacle('banana')" id="brush-banana" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🍌 바나나</button>
+                            <button onclick="selectBrushObstacle('honey')" id="brush-honey" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🍯 꿀단지</button>
+                            <button onclick="selectBrushObstacle('pepper')" id="brush-pepper" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🌶️ 고추</button>
                         </div>
                     </div>
 
-                    <div id="editGuideBadge" class="text-[11px] font-semibold text-indigo-700 bg-white/85 px-2.5 py-1 rounded-lg">
-                        💡 출발 전 사다리 빈 공간을 클릭해 가로줄을 추가하거나 장애물을 설치해보세요!
+                    <div id="editGuideBadge" class="text-[11px] font-bold text-indigo-700 bg-white/85 px-2.5 py-1 rounded-lg">
+                        💡 출발 전 사다리 빈 공간을 터치해 가로줄을 추가하거나 장애물을 설치해보세요!
                     </div>
                 </div>
             </div>
 
             <!-- 3. Bottom Action & Speed Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <!-- Blind Toggle -->
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <input id="blindCheckbox" type="checkbox" onchange="toggleBlindSetting()" class="sr-only peer">
-                        <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-indigo-600"></div>
-                        <span class="text-xs sm:text-sm font-semibold text-slate-700">🙈 사다리 가림막</span>
+                    <label class="switch-wrap">
+                        <input id="blindCheckbox" type="checkbox" onchange="toggleBlindSetting()" class="switch-input">
+                        <span class="switch-track"></span>
+                        <span class="text-xs font-bold text-slate-700">🙈 사다리 가림막</span>
                     </label>
 
-                    <!-- Speed Selector (0.5x / 1.0x / 2.0x / 3.0x) -->
-                    <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-                        <button onclick="setSpeed(0.5)" id="spd-0.5" class="spd-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🐢 0.5배속</button>
-                        <button onclick="setSpeed(1)" id="spd-1" class="spd-btn px-2 py-1 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-2xs ring-1 ring-indigo-200 transition">🐾 1.0배속</button>
-                        <button onclick="setSpeed(2)" id="spd-2" class="spd-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">⚡ 2.0배속</button>
-                        <button onclick="setSpeed(3)" id="spd-3" class="spd-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🚀 3.0배속</button>
+                    <!-- 4-Step Real-time Speed Selector -->
+                    <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button onclick="setSpeed(0.5)" id="spd-0.5" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🐢 0.5배속</button>
+                        <button onclick="setSpeed(1)" id="spd-1" class="btn-press px-2 py-1 rounded-lg text-xs font-extrabold bg-white text-indigo-600 shadow-2xs">🐾 1.0배속</button>
+                        <button onclick="setSpeed(2)" id="spd-2" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">⚡ 2.0배속</button>
+                        <button onclick="setSpeed(3)" id="spd-3" class="btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600">🚀 3.0배속</button>
                         <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
-                        <button onclick="revealAllInstant()" class="px-2 py-1 rounded-lg text-xs font-bold text-amber-700 hover:bg-amber-100 transition">⚡ 즉시 결과 보기</button>
+                        <button onclick="revealAllInstant()" class="btn-press px-2 py-1 rounded-lg text-xs font-extrabold text-amber-700">⏭️ 즉시 결과 보기</button>
                     </div>
                 </div>
 
                 <!-- Main Race Action Buttons -->
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <button onclick="regenerateLadder()" class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                <div class="flex items-center gap-2 w-full sm-w-auto justify-end">
+                    <button onclick="resetClimbersPositions()" class="btn-press flex-1 px-3 py-2.5 rounded-xl bg-slate-100 hover-bg-slate-200 text-slate-700 text-xs sm-text-sm font-bold flex items-center justify-center gap-1">
                         <span>🔄</span>
-                        <span>다시 하기</span>
+                        <span>위치 초기화</span>
                     </button>
-                    <button onclick="startAllAnimalsRace()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:to-fuchsia-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-indigo-200 transition flex items-center justify-center gap-1.5">
+                    <button onclick="startAllAnimalsRace()" class="btn-press flex-1 px-4 py-2.5 rounded-xl grad-brand text-white text-xs sm-text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5">
                         <span>🏁</span>
                         <span>전체 동시 출발 레이스!</span>
                     </button>
@@ -341,204 +867,191 @@
         </section>
 
         <!-- Live Broadcast Ticker & Real-time Top 5 Rank Bar -->
-        <div class="bg-slate-900 text-white rounded-2xl px-4 py-2.5 shadow-md space-y-2 border border-slate-800">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="px-2 py-0.5 rounded-md bg-rose-500 text-[10px] font-extrabold uppercase tracking-wider shrink-0 animate-pulse">LIVE 중계</span>
-                    <p id="tickerText" class="text-xs sm:text-sm font-bold text-amber-200 truncate">
-                        최대 30마리 동물 대난투! [전체 동시 출발 레이스!]를 누르면 워프·스왑·UFO 역전극이 펼쳐집니다!
+        <div class="bg-slate-900 text-white rounded-2xl px-3.5 py-2.5 shadow-sm space-y-2 border border-slate-800">
+            <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md bg-rose-500 text-[10px] font-extrabold uppercase tracking-wider shrink-0 animate-pulse">🎙️ YM Ent. LIVE 중계</span>
+                    <p id="tickerText" class="text-xs sm-text-sm font-bold text-amber-200 truncate" style="margin:0;">
+                        YM Ent. 동물레이스 사다리게임! [전체 동시 출발 레이스!]를 누르면 워프·스왑·UFO 역전극이 펼쳐집니다!
                     </p>
                 </div>
                 <span id="raceRankCounter" class="text-xs font-extrabold text-emerald-400 shrink-0">출발 대기 중</span>
             </div>
 
             <!-- Real-time Top 5 Leaderboard Strip -->
-            <div class="flex items-center gap-2 pt-1.5 border-t border-slate-800 text-[11px] overflow-x-auto">
-                <span class="font-extrabold text-slate-400 shrink-0">🏆 실시간 선두권:</span>
+            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-800 text-[11px] overflow-x-auto">
+                <span class="font-extrabold text-slate-400 shrink-0">🏆 실시간 선두:</span>
                 <div id="liveTop5Bar" class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-slate-500">레이스가 시작되면 실시간 1~5위 순위가 중계됩니다.</span>
+                    <span class="text-slate-400">레이스가 시작되면 실시간 1~5위 순위가 중계됩니다.</span>
                 </div>
             </div>
         </div>
 
         <!-- 2. Ladder Board Area -->
-        <section class="bg-white rounded-3xl p-3 sm:p-5 shadow-sm border border-slate-200/80">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-                    <span>🐾 <b class="text-slate-800">동물 클릭</b>: 20종 캐릭터 변경</span>
-                    <span class="hidden md:inline">·</span>
-                    <span class="hidden md:inline text-[11px] bg-slate-100 px-2 py-0.5 rounded-lg text-slate-600">
-                        🌀워프포털(줄이동) · 🔄스왑(실시간 자리교환) · 🛸UFO(납치이주) · 🌪️회오리(역주행) · 🍌기절 · 🍯감속 · 🌶️부스터
+        <section class="bg-white rounded-3xl p-3 shadow-sm border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-semibold">
+                    <span>🐾 <b class="text-slate-800">동물 터치</b>: 캐릭터 변경</span>
+                    <span>·</span>
+                    <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded-lg text-slate-600">
+                        🌀포털 · 🔄실시간스왑 · 🛸UFO이주 · 🌪️회오리 · 🍌기절 · 🍯꿀감속 · 🌶️부스터
                     </span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="toggleViewMode()" id="boardViewSubBtn" class="text-xs font-bold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-2.5 py-1 rounded-xl transition">
-                        🔍 화면 맞춤 보기
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleViewMode()" id="boardViewSubBtn" class="btn-press text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-xl border border-indigo-200">
+                        🔍 한 화면 맞춤 (전체 조망)
                     </button>
-                    <button id="summaryOpenBtn" onclick="openResultModal()" class="hidden text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1 rounded-xl transition">
-                        📊 전체 순위 & 결과표
+                    <button id="summaryOpenBtn" onclick="openResultModal()" class="btn-press hidden text-xs font-extrabold text-white bg-indigo-600 px-3 py-1 rounded-xl">
+                        📊 최종 결과표
                     </button>
                 </div>
             </div>
 
-            <!-- Scrollable Wrapper (Supports Wide Scroll 86px/col OR Fit-to-Screen 100%) -->
+            <!-- Scrollable Wrapper (Wide Scroll 88px/col OR Fit-to-Screen 100%) -->
             <div id="ladderScrollContainer" class="ladder-scroll overflow-x-auto pb-2">
-                <div id="boardInner" class="relative mx-auto transition-all duration-200" style="min-width: 100%;">
+                <div id="boardInner" class="relative mx-auto" style="min-width: 100%;">
 
                     <!-- Top Player Animal Avatars, Name Inputs & Start Buttons -->
-                    <div id="topPlayersRow" class="grid gap-1 mb-2">
-                        <!-- Dynamically rendered -->
-                    </div>
+                    <div id="topPlayersRow" class="grid gap-1 mb-2"></div>
 
                     <!-- Canvas Container + Blind Curtain -->
-                    <div id="canvasContainer" class="relative w-full h-[470px] sm:h-[540px] my-1 select-none">
-                        <canvas id="ladderCanvas" class="w-full h-full block rounded-2xl"></canvas>
+                    <div id="canvasContainer" class="canvas-stage">
+                        <canvas id="ladderCanvas"></canvas>
 
                         <!-- Blind Curtain Overlay -->
-                        <div id="blindOverlay" class="blind-overlay blind-hidden absolute inset-x-1 inset-y-3 rounded-2xl shadow-inner flex flex-col items-center justify-center text-white z-10 border-2 border-indigo-400/30">
-                            <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-3xl mb-2 shadow-sm animate-bounce">
+                        <div id="blindOverlay" class="blind-overlay blind-hidden rounded-2xl flex flex-col items-center justify-center text-white z-10 p-4 text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center text-3xl mb-2">
                                 🙈
                             </div>
-                            <p class="font-extrabold text-base sm:text-lg tracking-tight">미스터리 사다리 & 함정 가림막 작동 중</p>
-                            <p class="text-xs text-indigo-200 mt-0.5">출발하는 순간 가림막이 열리며 예측불허 위치이동 레이스가 시작됩니다!</p>
-                            <button onclick="forceOpenBlind()" class="mt-3 px-3.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold backdrop-blur-sm transition">
+                            <p class="font-extrabold text-base tracking-tight" style="margin:0;">미스터리 사다리 & 함정 가림막 작동 중</p>
+                            <p class="text-xs text-indigo-200 mt-0.5" style="margin-bottom:0;">출발하는 순간 가림막이 열리며 예측불허 위치이동 레이스가 시작됩니다!</p>
+                            <button onclick="forceOpenBlind()" class="btn-press mt-3 px-3.5 py-1.5 rounded-xl bg-white/20 text-xs font-extrabold text-white">
                                 가림막 미리 걷기 👀
                             </button>
                         </div>
                     </div>
 
                     <!-- Bottom Result Inputs / Badges -->
-                    <div id="bottomResultsRow" class="grid gap-1 mt-2">
-                        <!-- Dynamically rendered -->
-                    </div>
+                    <div id="bottomResultsRow" class="grid gap-1 mt-2"></div>
 
                 </div>
             </div>
         </section>
 
-        <!-- 3. Live Arrival Summary Panel -->
-        <section id="inlineSummarySection" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 animate-pop">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <!-- 3. Live Arrival Summary & Native Share Panel -->
+        <section id="inlineSummarySection" class="hidden bg-white rounded-3xl p-4 shadow-sm border border-slate-200 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-xl">🏆</span>
-                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">실시간 도착 순위 & 당첨 현황</h2>
+                    <h2 class="text-base font-extrabold text-slate-900" style="margin:0;">실시간 도착 순위 & 당첨 현황</h2>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="copyResultsToClipboard()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 shadow-sm">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="shareResultsNative()" class="btn-press px-3 py-2 rounded-xl bg-amber-400 text-slate-900 text-xs font-extrabold flex items-center gap-1 shadow-2xs">
+                        <span>📲</span>
+                        <span>카톡/메신저 공유</span>
+                    </button>
+                    <button onclick="copyResultsToClipboard()" class="btn-press px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold flex items-center gap-1 border border-slate-200">
                         <span>📋</span>
-                        <span>카톡/메신저용 결과 복사</span>
+                        <span>결과 텍스트 복사</span>
                     </button>
-                    <button onclick="openResultModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
-                        전체 요약 모달 보기
+                    <button onclick="openResultModal()" class="btn-press px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+                        전체 요약표
                     </button>
                 </div>
             </div>
-            <div id="inlineResultGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-                <!-- Dynamically rendered cards -->
-            </div>
+            <div id="inlineResultGrid" class="result-cards-grid"></div>
         </section>
-
-        <!-- 4. Bottom Google AdSense Responsive Banner Section (실서비스 배포 전용 - 최소 32px 안전 여백 확보) -->
-        <aside id="adsenseBottomSection" aria-label="광고 영역" class="mt-8 pt-2">
-            <div class="max-w-5xl mx-auto px-2">
-                <div class="text-center mb-1.5">
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400/80 select-none">ADVERTISEMENT</span>
-                </div>
-                <div class="w-full flex justify-center overflow-hidden rounded-2xl">
-                    <!-- 추후 수동 광고 슬롯 발급 시 data-ad-slot="10자리숫자" 속성을 <ins>에 추가하세요 (미입력 시 자동 광고와 함께 동작) -->
-                    <ins class="adsbygoogle"
-                         style="display:block; width:100%;"
-                         data-ad-client="ca-pub-7356718370255743"
-                         data-ad-format="auto"
-                         data-full-width-responsive="true"></ins>
-                    <script>
-                        try {
-                            (adsbygoogle = window.adsbygoogle || []).push({});
-                        } catch (e) {}
-                    </script>
-                </div>
-            </div>
-        </aside>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="py-5 text-center text-xs text-slate-400">
-        <p>우당탕탕 동물 레이스 사다리 타기 · 최대 30인 동시 레이스 & 1:1 공정 매핑 엔진</p>
+    <!-- Clean Compact Footer (Leaves neat breathing room above native Android AdMob container) -->
+    <footer class="py-3 text-center text-[11px] text-slate-400">
+        <span><b class="text-slate-600">YM Ent. 동물레이스 사다리게임</b> · © YM Ent. All Rights Reserved.</span>
     </footer>
 
     <!-- Animal Character Picker Modal (20 Species) -->
-    <div id="animalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-pop max-h-[90vh] flex flex-col">
+    <div id="animalModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl space-y-4 animate-pop max-h-90vh flex flex-col">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-extrabold text-slate-900">🐾 출발 동물 캐릭터 선택 (20종)</h3>
-                <button onclick="closeAnimalModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+                <h3 class="text-base font-extrabold text-slate-900" style="margin:0;">🐾 출발 동물 캐릭터 선택 (20종)</h3>
+                <button onclick="closeAnimalModal()" class="btn-press w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-extrabold">✕</button>
             </div>
-            <p id="animalModalSubtitle" class="text-xs text-slate-500">사다리를 네 발로 기어갈 나만의 동물 선수를 선택하세요!</p>
-            <div id="animalPickerGrid" class="grid grid-cols-4 sm:grid-cols-5 gap-2 overflow-y-auto pr-1">
-                <!-- Populated dynamically -->
-            </div>
+            <p id="animalModalSubtitle" class="text-xs text-slate-500" style="margin:0;">사다리를 네 발로 기어갈 나만의 동물 선수를 선택하세요!</p>
+            <div id="animalPickerGrid" class="grid grid-cols-4 sm-grid-cols-5 gap-2 overflow-y-auto pr-1"></div>
         </div>
     </div>
 
     <!-- Bulk Name Input Modal (Up to 30 Players) -->
-    <div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-pop">
+    <div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 animate-pop">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-extrabold text-slate-900">📝 참가자 이름 일괄 입력 (최대 30명)</h3>
-                <button onclick="closeBulkModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+                <h3 class="text-base font-extrabold text-slate-900" style="margin:0;">📝 참가자 이름 일괄 입력 (최대 30명)</h3>
+                <button onclick="closeBulkModal()" class="btn-press w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-extrabold">✕</button>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed">
+            <p class="text-xs text-slate-500 leading-relaxed" style="margin:0;">
                 줄바꿈, 쉼표(,), 또는 공백으로 구분해 최대 30명까지 한 번에 붙여넣으세요.
             </p>
             <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold text-slate-500">자동 채우기:</span>
-                <button onclick="autoFillNumberedNames(10)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">1번~10번</button>
-                <button onclick="autoFillNumberedNames(20)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">1번~20번</button>
-                <button onclick="autoFillNumberedNames(30)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-700">1번~30번 자동 채우기</button>
-                <button onclick="autoFillNumberedNames(state.playerCount)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-bold text-amber-800">현재 인원(1~N번)</button>
+                <span class="text-[11px] font-bold text-slate-500">빠른 채우기:</span>
+                <button onclick="autoFillNumberedNames(10)" class="btn-press px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">1번~10번</button>
+                <button onclick="autoFillNumberedNames(20)" class="btn-press px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">1번~20번</button>
+                <button onclick="autoFillNumberedNames(30)" class="btn-press px-2.5 py-1 rounded-lg bg-indigo-50 text-xs font-extrabold text-indigo-700">1번~30번 자동 채우기</button>
+                <button onclick="autoFillNumberedNames(state.playerCount)" class="btn-press px-2 py-1 rounded-lg bg-amber-50 text-xs font-bold text-amber-800">현재 인원(1~N번)</button>
             </div>
-            <textarea id="bulkTextarea" rows="5" placeholder="예: 민수, 영희, 철수, 지민, 수빈..." class="w-full rounded-2xl border border-slate-200 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="bulkTextarea" rows="5" placeholder="예: 민수, 영희, 철수, 지민, 수빈..." class="w-full rounded-2xl border border-slate-200 p-3 text-sm"></textarea>
             <div class="flex justify-end gap-2 pt-1">
-                <button onclick="closeBulkModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">취소</button>
-                <button onclick="applyBulkNames()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition">적용하기</button>
+                <button onclick="closeBulkModal()" class="btn-press px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">취소</button>
+                <button onclick="applyBulkNames()" class="btn-press px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow-md">적용하기</button>
             </div>
         </div>
     </div>
 
     <!-- Final Result Summary Modal -->
-    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-pop max-h-[90vh] flex flex-col">
+    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 shadow-2xl space-y-4 animate-pop max-h-90vh flex flex-col">
+            <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-2xl">🎊</span>
                     <div>
-                        <h3 class="text-lg font-extrabold text-slate-900">동물 사다리 대난투 최종 결과표</h3>
-                        <p id="modalSubtitle" class="text-xs text-slate-500">도착 순위 · 위치이동 역전 기록 · 최종 당첨 결과</p>
+                        <h3 class="text-base font-extrabold text-slate-900" style="margin:0;">YM Ent. 동물레이스 사다리게임 최종 결과표</h3>
+                        <p class="text-xs text-slate-500" style="margin:0;">도착 순위 · 위치이동 역전 기록 · 최종 당첨 결과</p>
                     </div>
                 </div>
-                <button onclick="closeResultModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+                <button onclick="closeResultModal()" class="btn-press w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-extrabold">✕</button>
+            </div>
+
+            <!-- Sort Order Toggle (Arrival Rank vs Participant Number) -->
+            <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-2xl" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <button id="sortTab-rank" onclick="setResultSortMode('rank')" class="btn-press py-1.5 px-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-2xs">
+                    🏁 도착 순위순
+                </button>
+                <button id="sortTab-num" onclick="setResultSortMode('num')" class="btn-press py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600">
+                    🔢 참가 번호순
+                </button>
             </div>
 
             <!-- Winner Spotlight Banner -->
-            <div id="modalSpotlight" class="hidden rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 p-4 text-white shadow-md">
-                <p class="text-xs font-bold uppercase tracking-wider opacity-90" id="spotlightLabel">오늘의 주인공</p>
-                <p class="text-base sm:text-xl font-extrabold mt-0.5 leading-snug" id="spotlightText"></p>
+            <div id="modalSpotlight" class="hidden rounded-2xl grad-spotlight p-3.5 text-white shadow-md">
+                <p class="text-[11px] font-bold uppercase tracking-wider" style="margin:0; opacity:0.9;" id="spotlightLabel">오늘의 주인공</p>
+                <p class="text-base font-extrabold mt-0.5 leading-snug" style="margin-bottom:0;" id="spotlightText"></p>
             </div>
 
             <!-- Result List -->
-            <div id="modalResultList" class="overflow-y-auto space-y-2 pr-1 flex-1">
-                <!-- Dynamically populated -->
-            </div>
+            <div id="modalResultList" class="overflow-y-auto space-y-2 pr-1 flex-1"></div>
 
-            <!-- Footer Actions -->
-            <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
-                <button onclick="copyResultsToClipboard()" class="flex-1 py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-sm">
-                    <span>📋</span>
-                    <span>카톡/메신저용 결과 복사</span>
+            <!-- Footer Actions (Native Share + Clipboard Copy + Replay) -->
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                <button onclick="shareResultsNative()" class="btn-press flex-1 py-3 px-3 rounded-2xl bg-amber-400 text-slate-900 font-extrabold text-xs sm-text-sm flex items-center justify-center gap-1.5 shadow-2xs">
+                    <span>📲</span>
+                    <span>카톡/메신저 공유</span>
                 </button>
-                <button onclick="closeResultModal(); regenerateLadder();" class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                    새 사다리로 다시 하기 🔄
+                <button onclick="copyResultsToClipboard()" class="btn-press flex-1 py-3 px-3 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-xs sm-text-sm flex items-center justify-center gap-1.5 border border-slate-200">
+                    <span>📋</span>
+                    <span>결과 텍스트 복사</span>
+                </button>
+                <button onclick="closeResultModal(); regenerateLadder();" class="btn-press py-3 px-4 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs sm-text-sm">
+                    새 사다리 🔄
                 </button>
             </div>
         </div>
@@ -546,7 +1059,24 @@
 
     <script>
         // ==========================================
-        // 20 Animal Species Definitions (Procedural Canvas Rendering)
+        // Polyfill for Canvas roundRect (Safe on older Android System WebViews)
+        // ==========================================
+        if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+                const radius = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 4);
+                const rad = Math.max(0, Math.min(radius, Math.min(w, h) / 2));
+                this.moveTo(x + rad, y);
+                this.arcTo(x + w, y, x + w, y + h, rad);
+                this.arcTo(x + w, y + h, x, y + h, rad);
+                this.arcTo(x, y + h, x, y, rad);
+                this.arcTo(x, y, x + w, y, rad);
+                this.closePath();
+                return this;
+            };
+        }
+
+        // ==========================================
+        // 20 Animal Species Definitions (Procedural Quadruped Rendering)
         // ==========================================
         const ANIMAL_SPECIES = [
             { id: 'dog',      name: '강아지', emoji: '🐶', body: '#eab308', belly: '#fef08a', ear: '#a16207', earType: 'floppy', tailType: 'wag' },
@@ -571,7 +1101,6 @@
             { id: 'unicorn',  name: '유니콘', emoji: '🦄', body: '#ffffff', belly: '#fae8ff', ear: '#e879f9', earType: 'pointy', tailType: 'bushy', horn: true, limbColor: '#f0abfc' }
         ];
 
-        // 30 Distinct Vibrant Colors for up to 30 Players
         const PLAYER_COLORS = [
             '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899',
             '#06b6d4', '#f97316', '#6366f1', '#14b8a6', '#84cc16', '#d946ef',
@@ -600,17 +1129,19 @@
         };
 
         // ==========================================
-        // Pure Web Audio Synthesizer (Zero External Sound URLs)
+        // Pure Web Audio Synthesizer (100% Offline Sound Effects)
         // ==========================================
         const SoundFX = {
             ctx: null,
             enabled: true,
             init() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) this.ctx = new AudioCtx();
-                }
-                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                } catch (e) {}
             },
             step(pitchOffset = 0) {
                 if (!this.enabled) return;
@@ -781,13 +1312,13 @@
         };
 
         // ==========================================
-        // Application State (1:1 Bijection Preserved)
+        // Application State (1:1 Bijection Guaranteed)
         // ==========================================
         const state = {
             mode: 'allinone',         // 'allinone' | 'random' | 'custom'
             playerCount: 6,           // 2 ~ 30
             winnerCount: 2,
-            viewMode: 'scroll',       // 'scroll' (86px/col wide) | 'fit' (100% zoom fit)
+            viewMode: 'scroll',       // 'scroll' (88px/col wide) | 'fit' (100% zoom fit)
 
             players: [],
             playerAnimals: [],
@@ -820,7 +1351,8 @@
             isRacing: false,
             speedMultiplier: 1,
             blindSetting: false,
-            blindOpened: true
+            blindOpened: true,
+            resultSortMode: 'rank'
         };
 
         let lastFrameTime = performance.now();
@@ -828,9 +1360,71 @@
         function nextUid() { return 'uid_' + (uidCounter++); }
 
         // ==========================================
-        // Initialization & Master Delta-Time Loop
+        // YM Ent. Custom Logo Loader & Local Picker
+        // ==========================================
+        function initBrandLogo() {
+            try {
+                const savedLogo = localStorage.getItem('ym_ent_logo_data');
+                if (savedLogo) {
+                    const img = document.getElementById('brandLogoImg');
+                    const svg = document.getElementById('brandLogoFallbackSvg');
+                    if (img && svg) {
+                        svg.style.display = 'none';
+                        img.style.display = 'block';
+                        img.src = savedLogo;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function showFallbackBrandSvg(imgEl) {
+            if (imgEl) imgEl.style.display = 'none';
+            const svg = document.getElementById('brandLogoFallbackSvg');
+            if (svg) svg.style.display = 'block';
+        }
+
+        function triggerLogoUpload() {
+            const input = document.getElementById('logoFileInput');
+            if (input) input.click();
+        }
+
+        function handleLogoFileSelect(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const dataUrl = ev.target.result;
+                const img = document.getElementById('brandLogoImg');
+                const svg = document.getElementById('brandLogoFallbackSvg');
+                if (img && svg) {
+                    svg.style.display = 'none';
+                    img.style.display = 'block';
+                    img.src = dataUrl;
+                }
+                try {
+                    localStorage.setItem('ym_ent_logo_data', dataUrl);
+                } catch (e) {}
+                SoundFX.pop(660);
+                showToast('YM Ent. 커스텀 로고 이미지가 적용되었습니다!', '✨');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        // ==========================================
+        // Initialization & Delta-Time Loop
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
+            initBrandLogo();
+
+            // Prevent accidental long-press context menu on non-input UI inside Android WebView
+            document.addEventListener('contextmenu', (e) => {
+                const tag = e.target && e.target.tagName;
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+                    e.preventDefault();
+                }
+            });
+
             syncPlayersArray();
             applyModeItems(false);
             generateLadderData();
@@ -859,7 +1453,7 @@
         }
 
         // ==========================================
-        // View Mode Toggle (Wide Scroll vs Zoom Fit)
+        // View Mode Toggle (Wide Scroll vs Full Screen Fit)
         // ==========================================
         function toggleViewMode() {
             state.viewMode = state.viewMode === 'scroll' ? 'fit' : 'scroll';
@@ -868,8 +1462,8 @@
             resizeCanvasOnly();
             showToast(
                 state.viewMode === 'fit'
-                    ? '🔍 화면 맞춤 보기: 최대 30줄 사다리를 한 화면에 표시합니다.'
-                    : '↔️ 넓게 보기: 쾌적한 간격(86px)으로 가로 스크롤합니다.',
+                    ? '🔍 한 화면 맞춤: 전체 사다리를 한눈에 조망합니다.'
+                    : '↔️ 넓게 보기 (가로 스크롤): 넉넉한 터치 간격으로 표시합니다.',
                 state.viewMode === 'fit' ? '🔍' : '↔️'
             );
         }
@@ -881,11 +1475,11 @@
             if (state.viewMode === 'fit') {
                 icon.textContent = '↔️';
                 label.textContent = '넓게 보기';
-                subBtn.textContent = '↔️ 넓게 보기';
+                subBtn.textContent = '↔️ 넓게 보기 (가로 스크롤)';
             } else {
                 icon.textContent = '🔍';
-                label.textContent = '화면 맞춤 보기';
-                subBtn.textContent = '🔍 화면 맞춤 보기';
+                label.textContent = '한 화면 맞춤';
+                subBtn.textContent = '🔍 한 화면 맞춤 (전체 조망)';
             }
         }
 
@@ -900,12 +1494,10 @@
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').textContent = msg;
             document.getElementById('toastIcon').textContent = icon;
-            toast.classList.remove('opacity-0', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
+            toast.classList.add('toast-visible');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-4');
-                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.remove('toast-visible');
             }, 2500);
         }
 
@@ -953,7 +1545,7 @@
             renderTopRow();
             renderBottomRow();
             SoundFX.pop(650);
-            showToast('20종 동물 캐릭터가 참가자들에게 랜덤 배정되었습니다!', '🐾');
+            showToast('20종 동물 캐릭터가 랜덤 배정되었습니다!', '🐾');
         }
 
         function setPlayerCountExact(num) {
@@ -1005,13 +1597,13 @@
             ANIMAL_SPECIES.forEach((sp, aIdx) => {
                 const btn = document.createElement('button');
                 const isSelected = aIdx === currentAnimalIdx;
-                btn.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition hover:scale-105 ${
+                btn.className = `btn-press p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 ${
                     isSelected
-                        ? 'border-indigo-600 bg-indigo-50 shadow-sm'
-                        : 'border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-white'
+                        ? 'border-indigo-600 bg-indigo-50 shadow-2xs'
+                        : 'border-slate-200 bg-slate-50'
                 }`;
                 btn.innerHTML = `
-                    <span class="text-2xl sm:text-3xl">${sp.emoji}</span>
+                    <span class="text-2xl">${sp.emoji}</span>
                     <span class="text-[11px] font-extrabold text-slate-800">${sp.name}</span>
                 `;
                 btn.onclick = () => {
@@ -1047,10 +1639,10 @@
                 const btn = document.getElementById(`tab-${m}`);
                 const opt = document.getElementById(`opt-${m}`);
                 if (m === mode) {
-                    btn.className = 'mode-tab py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm';
+                    btn.className = 'btn-press py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-2xs';
                     opt.classList.remove('hidden');
                 } else {
-                    btn.className = 'mode-tab py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+                    btn.className = 'btn-press py-2 px-2 rounded-xl text-xs font-bold text-slate-600';
                     opt.classList.add('hidden');
                 }
             });
@@ -1162,9 +1754,9 @@
                 const btn = document.getElementById(`spd-${s}`);
                 if (!btn) return;
                 if (s === mult) {
-                    btn.className = 'spd-btn px-2 py-1 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-2xs ring-1 ring-indigo-200 transition';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-extrabold bg-white text-indigo-600 shadow-2xs';
                 } else {
-                    btn.className = 'spd-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600';
                 }
             });
             const labels = { 0.5: '🐢 0.5배속', 1: '🐾 1.0배속', 2: '⚡ 2.0배속', 3: '🚀 3.0배속' };
@@ -1261,30 +1853,17 @@
             ['none', 'low', 'normal', 'chaos'].forEach(d => {
                 const btn = document.getElementById(`obs-den-${d}`);
                 if (d === density) {
-                    btn.className = 'obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs';
                 } else if (d === 'chaos') {
-                    btn.className = 'obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-extrabold bg-white text-rose-600 border border-rose-200';
                 } else {
-                    btn.className = 'obs-den-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200';
                 }
             });
             generateRandomObstacles();
             resetRaceProgressOnly();
             renderBoardDOM();
             SoundFX.pop(600);
-        }
-
-        function randomizeObstacles() {
-            if (state.isRacing) return;
-            if (state.obstacleDensity === 'none') {
-                setObstacleDensity('normal');
-                return;
-            }
-            generateRandomObstacles();
-            resetRaceProgressOnly();
-            renderBoardDOM();
-            SoundFX.pop(680);
-            showToast('위치이동 포털·스왑·UFO 장애물이 새롭게 배치되었습니다!', '🌀');
         }
 
         function generateRandomObstacles() {
@@ -1459,11 +2038,21 @@
             updateInlineSummary();
             document.getElementById('raceRankCounter').textContent = '출발 대기 중';
             document.getElementById('liveTop5Bar').innerHTML =
-                '<span class="text-slate-500">레이스가 시작되면 실시간 1~5위 순위가 중계됩니다.</span>';
+                '<span class="text-slate-400">레이스가 시작되면 실시간 1~5위 순위가 중계됩니다.</span>';
+        }
+
+        function resetClimbersPositions() {
+            resetRaceProgressOnly();
+            renderBoardDOM();
+            SoundFX.pop(500);
+            setTicker('🔄 동물 선수들이 출발선으로 돌아왔습니다! 같은 사다리로 다시 출발할 수 있습니다.');
+            showToast('출발 위치가 초기화되었습니다.', '🔄');
         }
 
         function regenerateLadder() {
-            if (state.isRacing) return;
+            if (state.isRacing) {
+                resetRaceProgressOnly();
+            }
             if (state.mode !== 'custom') {
                 const combined = state.items.map((text, i) => ({ text, type: state.itemTypes[i] }));
                 shuffleArray(combined);
@@ -1473,12 +2062,12 @@
             generateLadderData();
             renderBoardDOM();
             SoundFX.pop(640);
-            setTicker('🔄 새로운 사다리와 위치이동 장애물이 세팅되었습니다! 레이스를 시작하세요!');
-            showToast('새로운 사다리와 장애물이 생성되었습니다!', '🔄');
+            setTicker('🎲 새로운 사다리와 위치이동 장애물이 생성되었습니다! 레이스를 시작하세요!');
+            showToast('새로운 사다리와 장애물이 생성되었습니다!', '🎲');
         }
 
         // ==========================================
-        // Interactive Canvas Workshop (Add/Remove Rungs & Obstacles)
+        // Touch & Pointer Interactive Canvas Workshop
         // ==========================================
         function toggleEditTool(tool) {
             if (state.isRacing) {
@@ -1501,9 +2090,9 @@
                 const btn = document.getElementById(`brush-${t}`);
                 if (!btn) return;
                 if (t === type) {
-                    btn.className = 'obs-brush px-2 py-0.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white';
                 } else {
-                    btn.className = 'obs-brush px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+                    btn.className = 'btn-press px-2 py-1 rounded-lg text-xs font-bold text-slate-600';
                 }
             });
             updateEditToolbarUI();
@@ -1516,12 +2105,12 @@
             const badge = document.getElementById('editGuideBadge');
 
             rungBtn.className = state.editTool === 'rung'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm edit-active-ring flex items-center gap-1.5 transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 transition flex items-center gap-1.5 shadow-2xs';
+                ? 'btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white edit-active-ring flex items-center gap-1'
+                : 'btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 flex items-center gap-1 shadow-2xs';
 
             obsBtn.className = state.editTool === 'obstacle'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-sm edit-active-ring flex items-center gap-1.5 transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 hover:border-amber-400 transition flex items-center gap-1.5 shadow-2xs';
+                ? 'btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white edit-active-ring flex items-center gap-1'
+                : 'btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 flex items-center gap-1 shadow-2xs';
 
             if (state.editTool === 'obstacle') {
                 palette.classList.remove('hidden');
@@ -1529,26 +2118,28 @@
                 const info = OBSTACLE_TYPES[state.brushObstacle];
                 if (info.paired) {
                     badge.textContent = state.pendingPairFirst
-                        ? `🎯 [${info.emoji} 연결 대기 중] 이동할 반대편 사다리 기둥을 클릭하세요!`
-                        : `🎯 [${info.emoji} ${info.name}] 연결할 첫 번째 기둥을 클릭하세요 (2곳 쌍 연결)`;
+                        ? `🎯 [${info.emoji} 연결 대기 중] 이동할 반대편 사다리 기둥을 터치하세요!`
+                        : `🎯 [${info.emoji} ${info.name}] 연결할 첫 번째 기둥을 터치하세요 (2곳 쌍 연결)`;
                 } else {
-                    badge.textContent = `🎯 사다리 기둥 위를 클릭해 [${info.emoji} ${info.name}] 설치 · 기존 아이콘 클릭 시 삭제`;
+                    badge.textContent = `🎯 사다리 기둥 위를 터치해 [${info.emoji} ${info.name}] 설치 · 기존 아이콘 터치 시 삭제`;
                 }
             } else if (state.editTool === 'rung') {
                 palette.classList.add('hidden');
                 palette.classList.remove('flex');
-                badge.textContent = '🪜 기둥 사이 빈 공간을 클릭해 가로줄 추가 · 기존 가로줄을 클릭해 삭제!';
+                badge.textContent = '🪜 기둥 사이 빈 공간을 터치해 가로줄 추가 · 기존 가로줄을 터치해 삭제!';
             } else {
                 palette.classList.add('hidden');
                 palette.classList.remove('flex');
-                badge.textContent = '💡 출발 전 사다리 빈 공간을 클릭해 가로줄을 추가하거나 장애물을 설치해보세요!';
+                badge.textContent = '💡 출발 전 사다리 빈 공간을 터치해 가로줄을 추가하거나 장애물을 설치해보세요!';
             }
         }
 
         function setupCanvasInteractions() {
             const canvas = document.getElementById('ladderCanvas');
+            let pointerDownPos = null;
 
-            canvas.addEventListener('mousemove', (e) => {
+            canvas.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'touch') return;
                 if (state.isRacing || (!state.blindOpened && state.blindSetting)) {
                     state.hoverPreview = null;
                     canvas.style.cursor = 'default';
@@ -1559,13 +2150,24 @@
                 canvas.style.cursor = state.hoverPreview ? 'pointer' : 'default';
             });
 
-            canvas.addEventListener('mouseleave', () => {
+            canvas.addEventListener('pointerleave', () => {
                 state.hoverPreview = null;
             });
 
-            canvas.addEventListener('click', (e) => {
+            canvas.addEventListener('pointerdown', (e) => {
+                pointerDownPos = { x: e.clientX, y: e.clientY };
+            });
+
+            canvas.addEventListener('pointerup', (e) => {
                 if (state.isRacing) return;
                 if (!state.blindOpened && state.blindSetting) return;
+
+                // Ignore horizontal swipe-scroll drags on mobile WebView so scrolling doesn't accidentally add rungs
+                if (pointerDownPos) {
+                    const movedDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+                    pointerDownPos = null;
+                    if (movedDist > 14) return;
+                }
 
                 const pos = getCanvasLocalCoords(canvas, e);
                 const target = analyzePointerTarget(pos.x, pos.y, pos.width, pos.height);
@@ -1589,15 +2191,35 @@
                             state.pendingPairFirst = { type: state.brushObstacle, col: target.col, yRatio: target.yRatio };
                             SoundFX.pop(560);
                             updateEditToolbarUI();
-                            showToast(`${target.col + 1}번 줄 선택 완료! 이제 연결할 다른 기둥을 클릭하세요.`, info.emoji);
+                            showToast(`${target.col + 1}번 줄 선택 완료! 이제 연결할 반대편 기둥을 터치하세요.`, info.emoji);
                         } else {
                             if (state.pendingPairFirst.col === target.col) {
-                                showToast('서로 다른 사다리 기둥을 클릭해야 양방향 연결됩니다!', '⚠️');
+                                // Solo UFO zone fallback when tapping same column twice
+                                if (state.brushObstacle === 'ufo' && !hasColumnYConflict([target.col], state.pendingPairFirst.yRatio, 0.032)) {
+                                    const existingPairs = state.obstacles.filter(o => o.type === 'ufo').length;
+                                    state.obstacles.push({
+                                        id: nextUid(),
+                                        type: 'ufo',
+                                        paired: true,
+                                        colA: target.col,
+                                        colB: target.col,
+                                        yRatio: state.pendingPairFirst.yRatio,
+                                        pairIdx: existingPairs,
+                                        label: `U${existingPairs + 1}`,
+                                        color: '#10b981'
+                                    });
+                                    state.pendingPairFirst = null;
+                                    updateEditToolbarUI();
+                                    SoundFX.ufoBeam();
+                                    showToast(`🛸 ${target.col + 1}번 줄 제자리 납치 지연 UFO 설치 완료!`, '🛸');
+                                    return;
+                                }
+                                showToast('서로 다른 사다리 기둥을 터치해야 양방향 연결됩니다!', '⚠️');
                                 return;
                             }
                             const yRatio = state.pendingPairFirst.yRatio;
                             if (hasColumnYConflict([state.pendingPairFirst.col, target.col], yRatio, 0.032)) {
-                                showToast('해당 높이에 가로줄이나 다른 장애물이 있어 살짝 빈 곳에 찍어주세요!', '⚠️');
+                                showToast('해당 높이에 가로줄이나 다른 장애물이 있어 빈 높이에 찍어주세요!', '⚠️');
                                 state.pendingPairFirst = null;
                                 updateEditToolbarUI();
                                 return;
@@ -1656,7 +2278,11 @@
                     showToast('새로운 사다리 가로줄이 추가되었습니다!', '🪜');
                 }
 
-                state.hoverPreview = analyzePointerTarget(pos.x, pos.y, pos.width, pos.height);
+                if (e.pointerType !== 'touch') {
+                    state.hoverPreview = analyzePointerTarget(pos.x, pos.y, pos.width, pos.height);
+                } else {
+                    state.hoverPreview = null;
+                }
             });
         }
 
@@ -1676,17 +2302,18 @@
             const yRatio = (my - padY) / (height - padY * 2);
             if (yRatio < 0.06 || yRatio > 0.94) return null;
 
+            // Touch-friendly 20px hit radius for obstacles
             for (const ob of state.obstacles) {
                 const py = getRowY(ob.yRatio, height);
                 if (ob.paired) {
                     const xA = getColumnX(ob.colA, width, n);
                     const xB = getColumnX(ob.colB, width, n);
-                    if (Math.hypot(mx - xA, my - py) < 16 || Math.hypot(mx - xB, my - py) < 16) {
-                        return { action: 'delete-obstacle', obstacle: ob, x: Math.hypot(mx - xA, my - py) < 16 ? xA : xB, y: py };
+                    if (Math.hypot(mx - xA, my - py) < 20 || Math.hypot(mx - xB, my - py) < 20) {
+                        return { action: 'delete-obstacle', obstacle: ob, x: Math.hypot(mx - xA, my - py) < 20 ? xA : xB, y: py };
                     }
                 } else {
                     const px = getColumnX(ob.col, width, n);
-                    if (Math.hypot(mx - px, my - py) < 16) {
+                    if (Math.hypot(mx - px, my - py) < 20) {
                         return { action: 'delete-obstacle', obstacle: ob, x: px, y: py };
                     }
                 }
@@ -1698,7 +2325,7 @@
                 for (let c = 0; c < n; c++) {
                     const rx = getColumnX(c, width, n);
                     const d = Math.abs(mx - rx);
-                    if (d < bestDist && d < Math.max(24, (width / n) * 0.45)) {
+                    if (d < bestDist && d < Math.max(28, (width / n) * 0.48)) {
                         bestDist = d;
                         bestCol = c;
                     }
@@ -1716,15 +2343,17 @@
                 return null;
             }
 
+            // Rung delete hit check (15px vertical touch tolerance)
             for (const rg of state.rungs) {
                 const x1 = getColumnX(rg.col, width, n);
                 const x2 = getColumnX(rg.col + 1, width, n);
                 const ry = getRowY(rg.rowRatio, height);
-                if (mx >= x1 + 4 && mx <= x2 - 4 && Math.abs(my - ry) < 12) {
+                if (mx >= x1 + 4 && mx <= x2 - 4 && Math.abs(my - ry) < 15) {
                     return { action: 'delete-rung', rung: rg, x1, x2, y: ry };
                 }
             }
 
+            // Rung add hit check
             for (let c = 0; c < n - 1; c++) {
                 const x1 = getColumnX(c, width, n);
                 const x2 = getColumnX(c + 1, width, n);
@@ -1754,7 +2383,7 @@
         }
 
         // ==========================================
-        // Responsive Board DOM Rendering (2 ~ 30 Columns)
+        // Responsive Board DOM Rendering (88px Wide Touch Scroll vs Full Zoom Fit)
         // ==========================================
         function renderBoardDOM() {
             const n = state.playerCount;
@@ -1764,9 +2393,9 @@
                 boardInner.style.minWidth = '100%';
                 boardInner.style.width = '100%';
             } else {
-                const minColWidth = 86;
-                boardInner.style.minWidth = `${Math.max(320, n * minColWidth)}px`;
-                boardInner.style.width = n > 12 ? `${n * minColWidth}px` : '100%';
+                const minColWidth = 88;
+                boardInner.style.minWidth = `${Math.max(310, n * minColWidth)}px`;
+                boardInner.style.width = n > 10 ? `${n * minColWidth}px` : '100%';
             }
 
             renderTopRow();
@@ -1779,7 +2408,7 @@
             topRow.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
             topRow.innerHTML = '';
 
-            const compactFit = state.viewMode === 'fit' && n >= 16;
+            const compactFit = state.viewMode === 'fit' && n >= 14;
 
             for (let i = 0; i < n; i++) {
                 const color = PLAYER_COLORS[i % PLAYER_COLORS.length];
@@ -1793,10 +2422,9 @@
                 const avatarBtn = document.createElement('button');
                 avatarBtn.type = 'button';
                 avatarBtn.onclick = () => openAnimalModal(i);
-                avatarBtn.title = `#${i + 1} ${state.players[i]} (${species.name}) - 클릭하여 동물 변경`;
                 avatarBtn.className = compactFit
-                    ? 'relative w-full py-1 rounded-xl bg-slate-50 hover:bg-indigo-50 border flex flex-col items-center justify-center text-base transition'
-                    : 'group relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-50 hover:bg-indigo-50 border-2 flex items-center justify-center text-2xl shadow-2xs transition hover:scale-105';
+                    ? 'btn-press relative w-full py-1 rounded-xl bg-slate-50 border flex flex-col items-center justify-center text-base'
+                    : 'btn-press relative w-11 h-11 rounded-2xl bg-slate-50 border-2 flex items-center justify-center text-2xl shadow-2xs';
                 avatarBtn.style.borderColor = isActive || isDone ? color : '#e2e8f0';
 
                 if (compactFit) {
@@ -1806,7 +2434,7 @@
                     `;
                 } else {
                     avatarBtn.innerHTML = `
-                        <span class="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 rounded-md text-[10px] font-extrabold text-white shadow-2xs" style="background-color:${color}">#${i + 1}</span>
+                        <span class="absolute px-1.5 rounded-md text-[10px] font-extrabold text-white shadow-2xs" style="top:-6px; left:-6px; background-color:${color}">#${i + 1}</span>
                         <span>${species.emoji}</span>
                     `;
                 }
@@ -1816,8 +2444,8 @@
                 input.value = state.players[i];
                 input.maxLength = 12;
                 input.className = compactFit
-                    ? 'w-full text-center text-[10px] font-bold px-0.5 py-0.5 rounded-lg border bg-slate-50 focus:bg-white focus:outline-none truncate'
-                    : 'w-full text-center text-xs font-bold px-1 py-1 rounded-xl border bg-slate-50 focus:bg-white focus:outline-none transition truncate';
+                    ? 'w-full text-center text-[10px] font-bold px-0.5 py-0.5 rounded-lg border bg-slate-50 truncate'
+                    : 'w-full text-center text-xs font-bold px-1 py-1 rounded-xl border bg-slate-50 truncate';
                 input.style.borderColor = isActive || isDone ? color : '#e2e8f0';
                 input.addEventListener('input', (e) => {
                     state.players[i] = e.target.value || `참가자${i + 1}`;
@@ -1828,8 +2456,8 @@
                 btn.type = 'button';
                 btn.onclick = () => startSingleAnimalClimb(i);
                 btn.className = compactFit
-                    ? 'w-full py-1 rounded-lg text-white text-[9px] font-extrabold shadow-2xs hover:opacity-90 transition truncate'
-                    : 'w-full py-1.5 px-1 rounded-xl text-white text-[11px] font-extrabold shadow-xs hover:opacity-90 active:scale-95 transition truncate';
+                    ? 'btn-press w-full py-1 rounded-lg text-white text-[9px] font-extrabold shadow-2xs truncate'
+                    : 'btn-press w-full py-1.5 px-1 rounded-xl text-white text-[11px] font-extrabold shadow-xs truncate';
                 btn.style.backgroundColor = color;
                 btn.textContent = compactFit ? '▶' : (isDone ? '재출발' : '출발 ▶');
 
@@ -1846,7 +2474,7 @@
             bottomRow.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
             bottomRow.innerHTML = '';
 
-            const compactFit = state.viewMode === 'fit' && n >= 16;
+            const compactFit = state.viewMode === 'fit' && n >= 14;
 
             for (let col = 0; col < n; col++) {
                 const itemText = state.items[col] ?? '';
@@ -1865,13 +2493,13 @@
                     input.value = itemText;
                     input.maxLength = 14;
                     input.className = compactFit
-                        ? 'w-full text-center text-[10px] font-bold px-0.5 py-1.5 rounded-lg border focus:outline-none truncate'
-                        : 'w-full text-center text-xs font-bold px-1 py-2 rounded-xl border-2 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate';
+                        ? 'w-full text-center text-[10px] font-bold px-0.5 py-1.5 rounded-lg border truncate'
+                        : 'w-full text-center text-xs font-bold px-1 py-2 rounded-xl border-2 truncate';
                     if (hasLanded) {
                         input.style.borderColor = playerColor;
                         input.style.backgroundColor = '#f8fafc';
                     } else {
-                        input.classList.add('border-slate-200', 'bg-slate-50', 'focus:bg-white');
+                        input.classList.add('border-slate-200', 'bg-slate-50');
                     }
                     input.addEventListener('input', (e) => {
                         state.items[col] = e.target.value;
@@ -1882,7 +2510,7 @@
                     const badge = document.createElement('div');
                     let baseClass = compactFit
                         ? 'w-full text-center text-[10px] font-extrabold px-0.5 py-1.5 rounded-lg border truncate '
-                        : 'w-full text-center text-xs font-extrabold px-1 py-2 rounded-xl border-2 transition truncate ';
+                        : 'w-full text-center text-xs font-extrabold px-1 py-2 rounded-xl border-2 truncate ';
                     if (itemType === 'win') {
                         baseClass += hasLanded
                             ? 'bg-rose-500 text-white border-rose-600 shadow-md animate-pop'
@@ -1890,11 +2518,10 @@
                     } else {
                         baseClass += hasLanded
                             ? 'bg-slate-100 text-slate-700 border-slate-300'
-                            : 'bg-slate-50 text-slate-400 border-slate-200/80';
+                            : 'bg-slate-50 text-slate-400 border-slate-200';
                     }
                     badge.className = baseClass;
                     badge.textContent = itemText;
-                    badge.title = `${col + 1}번 칸: ${itemText}`;
                     cell.appendChild(badge);
                 }
 
@@ -1904,7 +2531,6 @@
                     const pill = document.createElement('span');
                     pill.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white truncate max-w-full shadow-2xs animate-pop flex items-center gap-0.5';
                     pill.style.backgroundColor = playerColor;
-                    pill.title = `#${landedPlayerIdx + 1} ${state.players[landedPlayerIdx]}`;
                     pill.innerHTML = compactFit
                         ? `<span>${species.emoji}</span><span>#${landedPlayerIdx + 1}</span>`
                         : `<span>${species.emoji}</span><span class="truncate">#${landedPlayerIdx + 1} ${escapeHtml(state.players[landedPlayerIdx])}</span>`;
@@ -1934,8 +2560,8 @@
                 crossProgress: 0,
                 fromCol: playerIdx,
 
-                // ~7.2 seconds top-to-bottom at 1.0x speed
-                vSpeed: 0.148 * (0.97 + Math.random() * 0.06),
+                // ~7.2 seconds top-to-bottom at 1.0x speed (~14.4s at 0.5x speed)
+                vSpeed: 0.142 * (0.97 + Math.random() * 0.06),
 
                 crawlPhase: Math.random() * Math.PI * 2,
                 animClock: 0,
@@ -2050,7 +2676,7 @@
             updateLiveLeaderboardUI();
             document.getElementById('summaryOpenBtn').classList.remove('hidden');
             document.getElementById('raceRankCounter').textContent = `전원 결과 공개 완료`;
-            setTicker('⚡ 모든 참가자의 위치이동 경로와 최종 당첨 결과가 즉시 계산되었습니다!');
+            setTicker('⏭️ 모든 참가자의 위치이동 경로와 최종 당첨 결과가 즉시 계산되었습니다!');
 
             SoundFX.fanfare(true);
             triggerConfetti();
@@ -2143,7 +2769,7 @@
                         c.col = c.ufoEndCol;
                         c.moveState = 'vertical';
                         c.dir = 'down';
-                        c.speechText = '강제 이주됨🛸';
+                        c.speechText = c.ufoStartCol === c.ufoEndCol ? '풀려남! 🛸' : '강제 이주됨🛸';
                         c.speechTimer = 1.0;
                         c.trail.push({ colFrac: c.col, yRatio: c.yRatio, jump: true });
                         SoundFX.pop(480);
@@ -2166,18 +2792,17 @@
                 }
 
                 if (c.moveState === 'crossingRung') {
-                    let mult = c.boostTimer > 0 ? 2.6 : (c.slowTimer > 0 ? 0.42 : 1.0);
+                    let mult = c.boostTimer > 0 ? 2.5 : (c.slowTimer > 0 ? 0.42 : 1.0);
                     if (c.boostTimer > 0) c.boostTimer -= effDt;
                     if (c.slowTimer > 0) c.slowTimer -= effDt;
 
-                    const crossRate = 2.6 * mult;
+                    const crossRate = 2.5 * mult;
                     c.crossProgress += crossRate * effDt;
                     c.crawlPhase += effDt * 14 * mult;
 
                     const curFrac = c.fromCol + (c.targetCol - c.fromCol) * Math.min(1, c.crossProgress);
                     c.trail.push({ colFrac: curFrac, yRatio: c.yRatio });
 
-                    // Crossing footprint dust particles
                     if (Math.random() < Math.min(1, effDt * 18)) {
                         const px = getColumnX(curFrac, width, state.playerCount);
                         const py = getRowY(c.yRatio, height);
@@ -2199,7 +2824,7 @@
                     let mult = 1.0;
                     if (c.boostTimer > 0) {
                         c.boostTimer -= effDt;
-                        mult = 2.6;
+                        mult = 2.5;
                         if (Math.random() < Math.min(1, effDt * 22)) {
                             const px = getColumnX(c.col, width, state.playerCount);
                             const py = getRowY(c.yRatio, height);
@@ -2214,7 +2839,6 @@
                             spawnParticle(px + (Math.random() - 0.5) * 10, py + 4, (Math.random() - 0.5) * 12, 18, '#f59e0b', 3.8, 0.45);
                         }
                     } else if (Math.random() < Math.min(1, effDt * 12)) {
-                        // Normal crawling paw dust particle
                         const px = getColumnX(c.col, width, state.playerCount);
                         const py = getRowY(c.yRatio, height);
                         spawnParticle(px + (Math.random() - 0.5) * 10, py - 6, (Math.random() - 0.5) * 14, -14, '#cbd5e1', 2.6, 0.3);
@@ -2349,13 +2973,13 @@
                 c.ufoStartCol = c.col;
                 c.ufoEndCol = ev.destCol;
                 c.stateTimer = 0;
-                c.stateDuration = 1.95;
-                c.speechText = `🛸납치 이주!`;
-                c.speechTimer = 1.9;
-                c.eventLogs.push(`🛸UFO이주(${c.col + 1}→${ev.destCol + 1}줄)`);
+                c.stateDuration = 1.8;
+                c.speechText = c.col === ev.destCol ? `🛸납치 지연!` : `🛸납치 이주!`;
+                c.speechTimer = 1.8;
+                c.eventLogs.push(c.col === ev.destCol ? `🛸UFO납치` : `🛸UFO이주(${c.col + 1}→${ev.destCol + 1}줄)`);
 
                 SoundFX.ufoBeam();
-                setTicker(`🛸 UFO 강제 이주!! 외계 우주선이 ${c.species.emoji} ${pName} 선수를 공중 납치해 [${ev.destCol + 1}번 줄]로 옮겨 버립니다!`);
+                setTicker(`🛸 UFO 출현!! 외계 우주선이 ${c.species.emoji} ${pName} 선수를 트랙터 빔으로 납치해 [${ev.destCol + 1}번 줄]에 내려놓습니다!`);
                 return;
             }
 
@@ -2415,7 +3039,7 @@
 
                         state.swapBeams.push({ x1, y1, x2, y2, life: 0.75, maxLife: 0.75 });
                         SoundFX.swapZap();
-                        setTicker(`⚡ 대역전 스왑!! ${c.species.emoji} [${pName}] ↔ ${target.species.emoji} [${tName}] 두 선수의 위치와 순위가 통째로 뒤바뀌었습니다!!`);
+                        setTicker(`⚡ 대역전 스왑!! ${c.species.emoji} [${pName}] ↔ ${target.species.emoji} [${tName}] 두 선수의 위치와 순위가 통째로 맞교환되었습니다!!`);
                         return;
                     }
                 } else if (ev.ref.swapPartnerCol !== undefined) {
@@ -2446,7 +3070,7 @@
                 c.speechTimer = 1.3;
                 c.eventLogs.push('🌪️회오리');
                 SoundFX.tornado();
-                setTicker(`🌪️ 회오리 돌풍!! ${c.species.emoji} ${pName} 선수가 바람에 휩쓸려 위쪽으로 튕겨 올라가 순위가 추락합니다!`);
+                setTicker(`🌪️ 회오리 역주행!! ${c.species.emoji} ${pName} 선수가 바람에 휩쓸려 위쪽으로 밀려나 순위가 하락합니다!`);
                 return;
             }
 
@@ -2458,7 +3082,7 @@
                 c.speechTimer = 1.4;
                 c.eventLogs.push('🍌바나나');
                 SoundFX.slip();
-                setTicker(`🍌 미끄덩! ${c.species.emoji} ${pName} 선수 바나나 껍질을 밟고 넘어져 1.4초간 기절합니다!`);
+                setTicker(`🍌 미끄덩! ${c.species.emoji} ${pName} 선수 바나나 껍질을 밟고 넘어져 별을 보며 잠시 기절합니다!`);
                 return;
             }
 
@@ -2466,23 +3090,23 @@
                 c.triggeredSingleIds.add(ev.id);
                 c.slowTimer = 1.8;
                 c.boostTimer = 0;
-                c.speechText = '끈적끈적💦🍯';
+                c.speechText = '끈적끈적~💦';
                 c.speechTimer = 1.5;
                 c.eventLogs.push('🍯꿀단지');
                 SoundFX.pop(310);
-                setTicker(`🍯 끈적끈적 꿀단지!! ${c.species.emoji} ${pName} 선수 발이 꿀에 빠져 땀을 뻘뻘 흘리며 속도가 절반 이하로 느려집니다!`);
+                setTicker(`🍯 끈적끈적~ ${c.species.emoji} ${pName} 선수 꿀단지에 빠져 땀을 흘리며 속도가 느려집니다!`);
                 return;
             }
 
             if (ev.kind === 'pepper') {
                 c.triggeredSingleIds.add(ev.id);
-                c.boostTimer = 1.5;
+                c.boostTimer = 1.8;
                 c.slowTimer = 0;
-                c.speechText = '불꽃 추월🌶️🔥';
-                c.speechTimer = 1.4;
+                c.speechText = '불꽃 질주!🌶️🔥';
+                c.speechTimer = 1.5;
                 c.eventLogs.push('🌶️부스터');
                 SoundFX.boost();
-                setTicker(`🌶️ 매운맛 부스터!! ${c.species.emoji} ${pName} 선수 2.6배속 불꽃 질주로 앞선 동물들을 추월합니다!`);
+                setTicker(`🌶️ 불꽃 질주!! ${c.species.emoji} ${pName} 선수 매운 고추 부스터로 2.5배속 추월에 나섭니다!`);
                 return;
             }
         }
@@ -2561,7 +3185,7 @@
                         <span>${medal}</span>
                         <span>${sp.emoji}</span>
                         <span style="color:${col}">#${item.pIdx + 1}</span>
-                        <span class="truncate max-w-[68px]">${escapeHtml(state.players[item.pIdx])}</span>
+                        <span class="truncate" style="max-width:68px;">${escapeHtml(state.players[item.pIdx])}</span>
                         <span class="text-[10px] text-slate-400">${item.done ? '골인' : item.pct + '%'}</span>
                     </span>
                 `;
@@ -2811,18 +3435,21 @@
                     const xB = getColumnX(ob.colB, width, n);
                     const col = ob.color || '#8b5cf6';
 
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(xA, y);
-                    ctx.quadraticCurveTo((xA + xB) / 2, y - 16, xB, y);
-                    ctx.strokeStyle = col;
-                    ctx.globalAlpha = 0.28;
-                    ctx.lineWidth = 2;
-                    ctx.setLineDash([4, 4]);
-                    ctx.stroke();
-                    ctx.restore();
+                    if (ob.colA !== ob.colB) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(xA, y);
+                        ctx.quadraticCurveTo((xA + xB) / 2, y - 16, xB, y);
+                        ctx.strokeStyle = col;
+                        ctx.globalAlpha = 0.28;
+                        ctx.lineWidth = 2;
+                        ctx.setLineDash([4, 4]);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
 
-                    [xA, xB].forEach(px => {
+                    const nodes = ob.colA === ob.colB ? [xA] : [xA, xB];
+                    nodes.forEach(px => {
                         ctx.save();
                         ctx.translate(px, y);
 
@@ -2857,7 +3484,7 @@
                             ctx.roundRect(6, -15, 15, 11, 4);
                             ctx.fill();
                             ctx.fillStyle = '#ffffff';
-                            ctx.font = 'bold 8px Pretendard, sans-serif';
+                            ctx.font = 'bold 8px sans-serif';
                             ctx.fillText(ob.label, 13.5, -9.5);
                         }
                         ctx.restore();
@@ -2980,8 +3607,8 @@
                     scale *= (1 - k * 0.45);
                 } else if (p < 0.78) {
                     const k = (p - 0.25) / 0.53;
-                    const flyX = xStart + (xEnd - xStart) * k;
-                    const flyY = baseY - 52 - Math.sin(k * Math.PI) * 24;
+                    const flyX = xStart + (xEnd - xStart) * k + (xStart === xEnd ? Math.sin(k * Math.PI * 4) * 8 : 0);
+                    const flyY = baseY - 52 - Math.sin(k * Math.PI) * 22;
                     ufoPos = { x: flyX, y: flyY };
                     drawX = flyX;
                     drawY = flyY + 8;
@@ -3017,7 +3644,7 @@
 
             let rot = 0;
             if (c.moveState === 'stunned') {
-                rot = Math.PI * 0.8 + Math.sin(animT * 18) * 0.15;
+                rot = Math.PI + Math.sin(animT * 18) * 0.16;
             } else if (c.moveState === 'warping' || c.moveState === 'tornadoBack') {
                 rot = animT * 20;
             } else if (c.moveState === 'ufoAbduct') {
@@ -3332,8 +3959,8 @@
             const label = isSpeech ? c.speechText : shortName;
 
             ctx.font = isSpeech
-                ? 'extrabold 10.5px Pretendard, sans-serif'
-                : (compactCols ? 'bold 9.5px Pretendard, sans-serif' : 'bold 10px Pretendard, sans-serif');
+                ? 'bold 10.5px sans-serif'
+                : (compactCols ? 'bold 9.5px sans-serif' : 'bold 10px sans-serif');
 
             const textW = ctx.measureText(label).width;
             const boxW = textW + (compactCols ? 8 : 12);
@@ -3356,7 +3983,7 @@
         }
 
         // ==========================================
-        // Inline Summary, Full Result Modal & Messenger Clipboard Share
+        // Summary Table, Android Native Bridge Share & Clipboard
         // ==========================================
         function updateInlineSummary() {
             const section = document.getElementById('inlineSummarySection');
@@ -3392,22 +4019,22 @@
                     state.activePlayer = pIdx;
                     renderTopRow();
                 };
-                card.className = `cursor-pointer flex flex-col justify-between p-2.5 rounded-2xl border transition hover:shadow-sm gap-1.5 ${
+                card.className = `cursor-pointer flex flex-col justify-between p-2.5 rounded-2xl border gap-1.5 ${
                     resType === 'win'
-                        ? 'bg-rose-50/80 border-rose-200'
-                        : 'bg-slate-50 border-slate-200/80'
+                        ? 'bg-rose-50 border-rose-200'
+                        : 'bg-slate-50 border-slate-200'
                 }`;
 
                 const eventsHtml = logs.length > 0
-                    ? `<p class="text-[10px] text-indigo-600 font-semibold truncate">⚡ ${escapeHtml(logs.join(' · '))}</p>`
-                    : `<p class="text-[10px] text-slate-400">무사 통과</p>`;
+                    ? `<p class="text-[10px] text-indigo-600 font-bold truncate" style="margin:0;">⚡ ${escapeHtml(logs.join(' · '))}</p>`
+                    : `<p class="text-[10px] text-slate-400" style="margin:0;">무사 통과</p>`;
 
                 card.innerHTML = `
                     <div class="flex items-center justify-between gap-1.5">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold text-white shrink-0" style="background-color:${color}">${rank > 0 ? rank + '위' : '#' + (pIdx + 1)}</span>
                             <span class="text-base">${sp.emoji}</span>
-                            <span class="font-bold text-xs sm:text-sm text-slate-800 truncate">#${pIdx + 1} ${escapeHtml(pName)}</span>
+                            <span class="font-bold text-xs text-slate-800 truncate">#${pIdx + 1} ${escapeHtml(pName)}</span>
                         </div>
                         <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold shrink-0 ${
                             resType === 'win'
@@ -3421,27 +4048,42 @@
             });
         }
 
-        function openResultModal() {
-            if (!state.revealed.every(Boolean)) {
-                revealAllInstant();
-                return;
+        function setResultSortMode(sortMode) {
+            state.resultSortMode = sortMode;
+            const rankBtn = document.getElementById('sortTab-rank');
+            const numBtn = document.getElementById('sortTab-num');
+            if (rankBtn && numBtn) {
+                rankBtn.className = sortMode === 'rank'
+                    ? 'btn-press py-1.5 px-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-2xs'
+                    : 'btn-press py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600';
+                numBtn.className = sortMode === 'num'
+                    ? 'btn-press py-1.5 px-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-2xs'
+                    : 'btn-press py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600';
             }
+            renderModalResultsRows();
+        }
 
-            const modal = document.getElementById('resultModal');
+        function renderModalResultsRows() {
             const list = document.getElementById('modalResultList');
             const spotlight = document.getElementById('modalSpotlight');
             const spotlightLabel = document.getElementById('spotlightLabel');
             const spotlightText = document.getElementById('spotlightText');
+            if (!list) return;
 
             list.innerHTML = '';
             const winners = [];
 
-            const orderedIndices = state.arrivalOrder.length === state.playerCount
-                ? state.arrivalOrder
+            const arrivalBase = state.arrivalOrder.length === state.playerCount
+                ? [...state.arrivalOrder]
                 : Array.from({ length: state.playerCount }, (_, i) => i);
 
-            orderedIndices.forEach((pIdx, idx) => {
-                const rank = idx + 1;
+            const orderedIndices = state.resultSortMode === 'num'
+                ? Array.from({ length: state.playerCount }, (_, i) => i)
+                : arrivalBase;
+
+            orderedIndices.forEach((pIdx) => {
+                const rankPos = state.arrivalOrder.indexOf(pIdx);
+                const rank = rankPos >= 0 ? rankPos + 1 : (pIdx + 1);
                 const endCol = state.landedColByPlayer[pIdx] ?? pIdx;
                 const pName = state.players[pIdx];
                 const sp = ANIMAL_SPECIES[state.playerAnimals[pIdx] % ANIMAL_SPECIES.length];
@@ -3458,7 +4100,7 @@
                 row.className = `flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border ${
                     resType === 'win'
                         ? 'bg-rose-50 border-rose-200'
-                        : 'bg-slate-50 border-slate-200/70'
+                        : 'bg-slate-50 border-slate-200'
                 }`;
 
                 const rankBadge = rank === 1 ? '🥇 1위' : rank === 2 ? '🥈 2위' : rank === 3 ? '🥉 3위' : `${rank}위`;
@@ -3470,15 +4112,15 @@
                         <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${color}"></span>
                         <span class="text-xl">${sp.emoji}</span>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-sm text-slate-900 truncate">#${pIdx + 1} ${escapeHtml(pName)}</p>
-                            <p class="text-[11px] text-indigo-600 font-medium truncate">${escapeHtml(logStr)} (${pIdx + 1}번→${endCol + 1}번 칸)</p>
+                            <p class="font-extrabold text-sm text-slate-900 truncate" style="margin:0;">#${pIdx + 1} ${escapeHtml(pName)}</p>
+                            <p class="text-[11px] text-indigo-600 font-semibold truncate" style="margin:0;">${escapeHtml(logStr)} (${pIdx + 1}번→${endCol + 1}번 칸)</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         ${resType === 'win' ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">당첨</span>' : ''}
-                        <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold ${
+                        <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${
                             resType === 'win'
-                                ? 'bg-rose-500 text-white shadow-sm'
+                                ? 'bg-rose-500 text-white shadow-2xs'
                                 : 'bg-white text-slate-700 border border-slate-200'
                         }">${escapeHtml(resText)}</span>
                     </div>
@@ -3498,7 +4140,16 @@
             } else {
                 spotlight.classList.add('hidden');
             }
+        }
 
+        function openResultModal() {
+            if (!state.revealed.every(Boolean)) {
+                revealAllInstant();
+                return;
+            }
+
+            const modal = document.getElementById('resultModal');
+            renderModalResultsRows();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -3509,21 +4160,24 @@
             modal.classList.remove('flex');
         }
 
-        function copyResultsToClipboard() {
+        function buildFormattedResultText() {
             const modeTitle =
                 state.mode === 'allinone' ? '🔥 몰아주기' :
                 state.mode === 'random' ? '🎉 랜덤 뽑기' : '✍️ 자유 입력';
 
-            const lines = [`[🐾 우당탕탕 동물 사다리 레이스 결과 (${state.playerCount}명) - ${modeTitle}]`];
+            const lines = [`[🏆 YM Ent. 동물레이스 사다리게임 결과 (${state.playerCount}명) - ${modeTitle}]`];
             const winners = [];
 
-            const orderedIndices = state.arrivalOrder.length > 0
-                ? state.arrivalOrder
-                : Array.from({ length: state.playerCount }, (_, i) => i).filter(i => state.revealed[i]);
+            const orderedIndices = state.resultSortMode === 'num'
+                ? Array.from({ length: state.playerCount }, (_, i) => i).filter(i => state.revealed[i])
+                : (state.arrivalOrder.length > 0
+                    ? state.arrivalOrder
+                    : Array.from({ length: state.playerCount }, (_, i) => i).filter(i => state.revealed[i]));
 
             orderedIndices.forEach((pIdx, idx) => {
                 if (!state.revealed[pIdx]) return;
-                const rank = idx + 1;
+                const rankPos = state.arrivalOrder.indexOf(pIdx);
+                const rank = rankPos >= 0 ? rankPos + 1 : (idx + 1);
                 const endCol = state.landedColByPlayer[pIdx] ?? pIdx;
                 const pName = state.players[pIdx];
                 const sp = ANIMAL_SPECIES[state.playerAnimals[pIdx] % ANIMAL_SPECIES.length];
@@ -3541,16 +4195,79 @@
                 lines.push('');
                 lines.push(`✨ 최종 당첨: ${winners.join(', ')}`);
             }
+            return lines.join('\n');
+        }
 
+        // Android WebView Native Share Bridge -> Web Share API -> Clipboard Fallback
+        async function shareResultsNative() {
+            const text = buildFormattedResultText();
+            const title = 'YM Ent. 동물레이스 사다리게임 결과';
+
+            // 1. Native Kotlin JavascriptInterface Bridge
+            if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+                try {
+                    window.AndroidBridge.shareText(text);
+                    showToast('공유 창을 열었습니다.', '📲');
+                    return;
+                } catch (e) {}
+            }
+
+            // 2. Standard Web Share API (Supported on modern Android System WebViews / Chrome)
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, text });
+                    showToast('공유가 완료되었습니다!', '📲');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            // 3. Seamless Fallback to Clipboard Copy
+            await copyResultsToClipboard();
+        }
+
+        // Android WebView Native Clipboard Bridge -> Async Clipboard API -> execCommand Fallback
+        async function copyResultsToClipboard() {
+            const text = buildFormattedResultText();
+
+            // 1. Native Kotlin JavascriptInterface Bridge
+            if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+                try {
+                    window.AndroidBridge.copyText(text);
+                    showToast('결과가 클립보드에 복사되었습니다! 카톡에 붙여넣으세요.', '📋');
+                    return;
+                } catch (e) {}
+            }
+
+            // 2. Modern navigator.clipboard API
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast('결과가 클립보드에 복사되었습니다! 카톡에 붙여넣으세요.', '📋');
+                    return;
+                } catch (e) {}
+            }
+
+            // 3. Reliable hidden <textarea> + document.execCommand('copy') fallback (Works on file:///android_asset/)
             const tempArea = document.createElement('textarea');
-            tempArea.value = lines.join('\n');
+            tempArea.value = text;
+            tempArea.setAttribute('readonly', '');
             tempArea.style.position = 'fixed';
+            tempArea.style.top = '0';
             tempArea.style.left = '-9999px';
             document.body.appendChild(tempArea);
+            tempArea.focus();
             tempArea.select();
+            tempArea.setSelectionRange(0, text.length);
+
             try {
-                document.execCommand('copy');
-                showToast('전체 순위 및 당첨 결과가 복사되었습니다! 메신저에 붙여넣으세요.', '📋');
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    showToast('결과가 클립보드에 복사되었습니다! 카톡에 붙여넣으세요.', '📋');
+                } else {
+                    showToast('복사에 실패했습니다. 다시 시도해주세요.', '⚠️');
+                }
             } catch (err) {
                 showToast('복사에 실패했습니다. 다시 시도해주세요.', '⚠️');
             }
@@ -3635,12 +4352,12 @@
             canvas.height = window.innerHeight;
 
             const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
-            for (let i = 0; i < 80; i++) {
+            for (let i = 0; i < 75; i++) {
                 confettiParticles.push({
-                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 320,
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 280,
                     y: window.innerHeight * 0.42,
-                    vx: (Math.random() - 0.5) * 860,
-                    vy: -Math.random() * 750 - 220,
+                    vx: (Math.random() - 0.5) * 820,
+                    vy: -Math.random() * 720 - 200,
                     size: Math.random() * 7 + 5,
                     color: colors[Math.floor(Math.random() * colors.length)],
                     rot: Math.random() * Math.PI * 2,
@@ -3666,7 +4383,7 @@
                 p.y += p.vy * dt;
                 p.vy += 1250 * dt;
                 p.rot += p.vRot * dt;
-                p.alpha -= 0.7 * dt;
+                p.alpha -= 0.72 * dt;
 
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, p.alpha);
